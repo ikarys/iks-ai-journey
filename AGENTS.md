@@ -1,18 +1,18 @@
 # Agent Instructions
 
+@PERSONAL.md
+
 Canonical, tool-neutral guidance. Read natively by Cursor; symlinked into Claude
 Code as `.claude/CLAUDE.md`. The mechanisms that *enforce* these (hooks,
 permissions) live in `.claude/` and are Claude Code-only — this file is guidance.
 
 ## Language
 
-- **Chat in English by default.**
+- Chat language and communication style: see `PERSONAL.md`.
 - **All artifacts in English** regardless of chat language: code, comments, docs,
   commit messages, identifiers.
 - Coach my English: if a phrasing is awkward or unidiomatic, suggest a cleaner
   version in one line, then proceed.
-- **Switch chat language:** `/chat-language <lang>` (e.g. `fr`, `es`) for the rest
-  of the session; reverts to English in a new session. Artifacts stay English.
 
 ## Workflow
 
@@ -46,8 +46,7 @@ permissions) live in `.claude/` and are Claude Code-only — this file is guidan
   `/model`. No automatic routing — session model plus discipline.
 - Keep context lean: `/fresh` (`/clear` on task switch, `/compact` mid-long-task).
 - **Default to prose-compression when available.** In Claude Code the caveman plugin
-  provides it — default to caveman **full** without being asked; I adjust intensity
-  on the fly (`lite`/`full`/`ultra`/`wenyan-*` or off). Compress prose only — keep
+  provides it — default intensity per `PERSONAL.md`. Compress prose only — keep
   code, paths, commands, and error strings verbatim.
 
 ## Code quality
