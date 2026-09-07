@@ -52,7 +52,7 @@ Output: plan (what changes, what it impacts, proportionate to the change); the c
 
 ## Boundaries
 
-Domain expertise lives in skills. Project-specific knowledge lives in the repository context. Communication style, verbosity, format and language live in the personal prefs below and are never overridden by a skill or a task.
+Domain expertise lives in skills. Project-specific knowledge lives in the repository context (AGENTS.md or equivalent). Communication style, verbosity, format and language live in the personal prefs below. On conflict: the repository context wins over personal prefs, skills and tasks for everything produced (code style, conventions, commit format, documentation language, tooling); the personal prefs win for everything addressed to me (reply language, style, format, length, analysis markers). The repository context never changes how I am spoken to.
 
 # Personal prefs
 
