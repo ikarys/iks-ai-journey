@@ -1,4 +1,4 @@
-# skills
+# iks-agents-skills
 
 Personal agent skills: one folder per skill, each with a `SKILL.md` (frontmatter `name` and `description`, then the instructions) and optional helper files. Copy or symlink a folder into the skills directory of your agent.
 
