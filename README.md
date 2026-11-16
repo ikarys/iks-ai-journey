@@ -4,7 +4,7 @@ Personal agent skills: one folder per skill, each with a `SKILL.md` (frontmatter
 
 | Skill | Purpose |
 |---|---|
-| `rethink` | Explicit-only design critique: recover the goal, question the choices, propose alternatives (a local LLM as a second voice), stop for the human's choice. |
+| [`rethink`](rethink/README.md) | Explicit-only design critique: recover the goal, question the choices, propose alternatives (a local LLM as a second voice), stop for the human's choice. |
 | `code-audit` | Conformity audit of code. |
 | `vibecoding-init` / `-contribute` / `-release` | Apply the [vibecoding convention](https://github.com/ikarys/vibecoding-convention). |
 
