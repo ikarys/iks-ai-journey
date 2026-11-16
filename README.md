@@ -1,13 +1,13 @@
-# claude-skills
+# skills
 
-Personal Claude Code skills, versioned. Install by copying or symlinking a folder into `~/.claude/skills/`.
+Personal agent skills: one folder per skill, each with a `SKILL.md` (frontmatter `name` and `description`, then the instructions) and optional helper files. Copy or symlink a folder into the skills directory of your agent.
 
 | Skill | Purpose |
 |---|---|
-| `rethink` | Explicit-only design critique: recover the goal, question the choices, propose alternatives (local LLM as a second voice), stop for the human's choice. |
+| `rethink` | Explicit-only design critique: recover the goal, question the choices, propose alternatives (a local LLM as a second voice), stop for the human's choice. |
 | `code-audit` | Conformity audit of code. |
 | `vibecoding-init` / `-contribute` / `-release` | Apply the [vibecoding convention](https://github.com/ikarys/vibecoding-convention). |
 
-Third-party skills (archify, impeccable) and harness-synced ones are not included.
+Third-party skills and tool-managed ones are not included.
 
 Maintainer: Ikarys <bikarys@proton.me>
