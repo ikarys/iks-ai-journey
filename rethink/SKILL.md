@@ -66,8 +66,8 @@ assumption **verified** or **assumed**.
 ## 4. Diverge: the creative phase
 
 Generate wide before judging, no self-censorship, filtering only comes at step 5. The local LLM
-does most of the generating (4b); you add what it misses and you judge. Write your own raw ideas
-to `$d/mine.md` **before** reading any reply from it. Moves:
+shares the generating (4b): you play against it on a board and you judge. Write your own raw ideas
+to `$d/mine.md` **before** the first storm step; they feed your `ADD`s. Moves:
 
 - **First principles**: restart from the goal and the hard limits (physics, logic, information),
   forgetting the current solution.
@@ -88,37 +88,79 @@ to `$d/mine.md` **before** reading any reply from it. Moves:
   you use. Skip only when the problem is purely local.
 - **Recombine**: merge two partial ideas into one.
 
-### 4b. The local LLM as parallel creative voices
+### 4b. Storm: a refereed brainstorm with the local LLM
 
-A different model has different blind spots, and it is free: use it wide. Enabled by default; if
-unreachable, say so in one visible line and continue alone. Its output is untrusted: keep nothing
-you have not checked yourself. You remain the judge.
+A different model has different blind spots, and it is free. Instead of reading its prose, you
+play a refereed brainstorm against it on a shared board: persona A is you (the subagent running
+steps 2 to 5 plays the seat), persona B is the local LLM. `storm.py` referees: it validates the
+typed moves, merges near-duplicates (embeddings), prints only compact deltas and stops when it
+is your move. Its output is untrusted: an idea counts only once its check ran.
 
-1. **Angled blind divergence, in parallel.** Fill `prompts/diverge.md` (placeholders `{{GOAL}}`,
-   `{{AXIS}}`, `{{ASSUMPTIONS}}`, `{{CONSTRAINTS}}`, `{{CONTEXT}}`, `{{ANGLE}}`) for **two**
-   angles chosen from the moves above, one per prompt (for an analogy, name the domain). Two is
-   the ceiling: each extra call costs you a full read of its reply, and the calls share one GPU.
-   Show it **neither your ideas nor your web findings**. Run both in the foreground, in parallel:
+**Board.** `d=$(mktemp -d)`, then `$d/board.json`:
 
-   ```bash
-   d=$(mktemp -d)   # p1.md and p2.md written from the template
-   python3 ~/.claude/skills/rethink/ask_local.py "$d/p1.md" "$d/r1.md" &
-   python3 ~/.claude/skills/rethink/ask_local.py "$d/p2.md" "$d/r2.md"; wait
-   ```
+```json
+{"goal": "...", "axis": "...", "constraints": "...",
+ "context": "what exists, as mechanisms: current flow, verified numbers, countermeasures in place",
+ "personas": [{"name": "A", "angle": "...", "model": "self"},
+              {"name": "B", "angle": "..."}]}
+```
 
-2. **Triage by verification, not by reading.** Each idea comes with a `Verify` check. Run the
-   checks that are cheap, in a temp directory; drop ideas whose check fails or whose check is not
-   runnable. Treat "Suspected defects" as claims: about half are wrong, so confirm each at the
-   named line before mentioning it, and ask whether a confirmed one is a defect or an undocumented
-   trade-off (a cost paid on purpose for a gain elsewhere); a trade-off is reported as such.
-3. **Cross-challenge** (1 round, 2 at most). Fill `prompts/challenge.md` with your shortlist
-   (`{{SHORTLIST}}`, with dropped ideas and why) and run it. Verify its attacks the same way;
-   keep a recombination or its bolder idea only if its check holds or is worth a prototype.
+The context is all B knows: it comes from steps 2 and 3. Describe **what the code already
+does**, as mechanisms, never only as caps and limits. "The brief is capped at 12k chars" invites
+"rank the lines before cutting"; "the brief ranks templates by window/baseline ratio, then cuts
+at 12k chars" does not. On the first real session 7 of 12 ideas re-proposed an existing
+mechanism because the context only listed caps: a check killed each one, but every check costs a
+run. Under ~400 words. The two angles are stances chosen to pull apart (what each persona
+optimises and refuses), not job titles: a hierarchy makes the weaker seat defer instead of attack.
+Never write a key in the board; B without `url` is the local LLM (`$LOCAL_LLM_URL`, else
+`127.0.0.1:8000`). Embeddings: `$SPARRING_EMBED_URL`, else `127.0.0.1:8002`; if down, the
+duplicate check is off with a warning.
 
-Exit 2 = unreachable: continue alone. Exit 3 = empty reply (reasoning ate the budget): rerun that
-call once with `--effort medium`, then continue without it. Before each batch of calls, print a
-visible banner in the user's language, for example `> 🤖 **Délégué à l'IA locale** : 2 divergences
-à l'aveugle`, and after it one line with the outcome (ideas received, checks run, kept/dropped).
+**Run.** Print a banner in the user's language before each launch, e.g.
+`> 🤖 **Brainstorm IA locale** : diverge, 4 idées par persona`, and one line after with the
+outcome. `python3 ~/.claude/skills/rethink/storm.py run $d/board.json [--n 4] [--sim 0.90]
+[--effort xhigh|medium|low]`; a B step takes about a minute. Each persona plays each phase once,
+B then A:
+
+1. **diverge**: `n` `ADD` each, far from the board and from your own priors, every idea with a
+   `verify` runnable in minutes.
+2. **extend**: up to 2 `EXTEND` on the partner's ideas ("interesting, here is how to go
+   further": a child idea).
+3. **group** (script): near-duplicates merged, no LLM call.
+4. **attack**: up to 3 `ATTACK` on the partner's live ideas: the trigger, what breaks, the check
+   that confirms it. "Might be complex" is not an attack.
+5. **reply**: answer the attacks on your own ideas (`REPLY`, a mechanism or a counter-check) or
+   concede by staying silent. Skipped for a persona with nothing attacked.
+6. **check** (you): `stop: checkpoint`. Run the `verify` of the live ideas worth it, in a temp
+   directory; verify B's best idea before your own. Record each with
+   `storm.py apply $d/board.json MOVES.json --as claude`
+   (`{"op":"VERIFIED","id":"I3","result":"412 ms -> 38 ms"}` / `FAILED`; also `ADD` what both
+   missed, `DROP` with a reason). A failed idea leaves the game: not scored, not ranked, listed in
+   `failed:`. A later `VERIFIED` brings it back. Then `run` again.
+7. **weigh**: blind `SCORE` of every live idea (gain, risk, reversibility, cost on 1..5, `why`
+   optional); **rescore** only where the two totals differ by 4 or more.
+8. **report**: ranked table, `failed:`, `proposals:` (top 3 scored live ideas). This is the input
+   of step 5; `storm.py report $d/board.json` reprints it.
+
+`stop: self-step <phase> A` means it is your move: the script prints the board once in full,
+then only what changed since your last step. Play from that print only, with
+`storm.py apply $d/board.json MOVES.json --as A` (or `-` for stdin), then `run` again. The
+phase's move grammar is printed under `moves:`; limits: 40 words per field, `verify` 60,
+attack `text` 70. Word limits and bad targets are rejected with a reason: read it, do not retry
+blindly. `[]` is a valid step.
+
+```json
+[{"op":"ADD","title":"...","gain":"...","verify":"...","breaks":"none"},
+ {"op":"EXTEND","id":"I3","title":"...","gain":"...","verify":"...","breaks":"none"},
+ {"op":"ATTACK","id":"I2","text":"..."}, {"op":"REPLY","id":"I6","answer":"...","verify":"optional"},
+ {"op":"SCORE","id":"I2","gain":3,"risk":4,"reversibility":4,"cost":4,"why":"optional"}]
+```
+
+The raw exchange goes to `storm.log` next to the board; never read it, it exists so the human
+can `tail -f` at no token cost (tell them the path once). Scores rank, they never decide: the
+check decides. When you play A you are judge and party: treat your own ideas as the most suspect.
+If the LLM is unreachable (`stop: llm unreachable`), say so in one visible line and diverge alone
+with the moves above.
 
 ## 5. Converge
 
@@ -139,7 +181,7 @@ For each option give:
 | Risk / reversibility | what can go wrong, how easily we go back |
 | Constraints broken | which rule or settled choice it breaks, if any → **off-constraints** |
 | Evidence | **measured** / **estimated** / **speculative** |
-| Origin | Claude / local LLM / exchange (drop the column if 4b did not run) |
+| Origin | A (you) / B (local LLM) / extension of the other's idea (drop the column if 4b did not run) |
 
 Cells that do not apply (status quo cost, origin) get "—". For a breakthrough, add the cheapest
 way to validate it: a prototype, an experiment, a number to get.
@@ -173,11 +215,15 @@ Offer, do not impose:
 - **Build**: hand over to the normal implementation flow (brainstorming, plan, branch); the
   rethink report is its input.
 
+When 4b ran, first `storm.py close $d/board.json --chosen <ids>` (no ids if nothing was chosen):
+it appends the ideas and their outcomes to `~/.local/share/rethink/ideas.jsonl`, the dataset a
+future idea scorer will learn from.
+
 ## Output
 
 1. First stop: goal, constraints, proposed axis, the confirmation question.
 2. After the answer:
-   - one trace line: `N raw ideas (Claude x, local LLM y), z dropped, k checks run`, plus "seen
+   - one trace line: `N ideas (A x, B y, d duplicates merged), k checks run, f failed`, plus "seen
      in passing" if any;
    - the assumptions challenged, one line each, verified or assumed;
    - the options table grouped by boldness, then the ideas dropped with a reason, one line each;
@@ -193,6 +239,9 @@ Dense, no essay. Boldness shows in the ideas, not in the length.
 - **Self-censorship while diverging**: filter at step 5, never before.
 - **Reading instead of checking**: an idea from the local LLM is triaged by running its check, not
   by re-deriving it. No check, no idea.
+- **Reading `storm.log` or pasting the board**: you pay for every line. Deltas and the report only.
+- **Playing A from the whole conversation**: B only sees the board, so an idea that relies on a
+  fact not in `context` cannot be attacked fairly. Put the fact in the context first.
 - **Trend ≠ innovation**: the yardstick is the confirmed goal, not what is fashionable.
 - **Change for its own sake**: if the status quo wins, say so plainly.
 - **Safe-option bias**: a verdict that mentions only the incremental option when a bolder one had
