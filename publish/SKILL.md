@@ -65,8 +65,8 @@ At most two focus projects. A third one replaces one of the two.
 ## Weekly nudge (unattended)
 
 `nudge.py` runs from a systemd user timer: it collects the user's own commits of the last
-seven days, asks the local LLM for three angles and sends them to the Discord webhook stored
-in `$PUBLISH_HOME/webhook`. It appends what it proposed to `nudges.md`; read that file in
+seven days, asks the local LLM for three angles and sends them to Discord (webhook in
+`$PUBLISH_HOME/webhook`, or a bot via the command in `$PUBLISH_HOME/discord-cmd`). It appends what it proposed to `nudges.md`; read that file in
 step 3 and reconsider its pick rather than trusting it. `nudge.py --dry-run` prints instead
 of sending.
 

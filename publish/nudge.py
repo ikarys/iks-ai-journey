@@ -119,17 +119,30 @@ def chunks(text: str, limit: int = 1900) -> list[str]:
 
 
 def send(text: str) -> None:
-    """POST each chunk to the Discord webhook, one message at a time."""
-    url = (HOME_DIR / "webhook").read_text().splitlines()[0].strip()
+    """Send each chunk to Discord: the webhook file if present, else a bot via discord-cmd."""
+    webhook_file = HOME_DIR / "webhook"
+    if webhook_file.exists():
+        url = webhook_file.read_text().splitlines()[0].strip()
+        headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "publish-nudge/1",
+        }
+    else:
+        cmd = (HOME_DIR / "discord-cmd").read_text().strip()
+        result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=30, check=True)
+        token, channel_id = result.stdout.strip().splitlines()
+        url = f"https://discord.com/api/v10/channels/{channel_id}/messages"
+        headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "DiscordBot (publish-nudge, 1)",
+            "Authorization": f"Bot {token}",
+        }
     for chunk in chunks(text):
         data = json.dumps({"content": chunk}).encode()
         req = urllib.request.Request(
             url,
             data=data,
-            headers={
-                "Content-Type": "application/json",
-                "User-Agent": "publish-nudge/1",
-            },
+            headers=headers,
             method="POST",
         )
         urllib.request.urlopen(req, timeout=20)
