@@ -43,9 +43,14 @@ At most two focus projects. A third one replaces one of the two.
    stranger can see or try something: a demo, a measured result, a failure and what it
    taught, a how-to someone can reproduce. A changelog is not an angle. Prefer the focus
    projects; work on another project can still be a story that points back to them.
-4. **Draft the canonical piece** in French, for the user's own site. Delegate the writing to
-   the local LLM with a precise brief (see the user's supervisor/executor rules); review it
-   against the voice rules below. Then translate to English.
+4. **Draft the canonical piece** in French, for the user's own site. The site's
+   `~/workspace/bikarys/AGENTS.md` is the authority and overrides this file: the user writes
+   the substance, so ask for raw notes on the chosen angle, propose an outline, and only
+   reword what the notes say. Never invent an opinion, an anecdote or a figure; a gap is a
+   question to the user. Delegate the rewording to the local LLM with a precise brief (see
+   the user's supervisor/executor rules) and review it against those rules. English comes
+   only once the French is approved. Check `ideas.md` and the existing drafts in
+   `content/blog/` first: finishing a draft beats starting a post.
 5. **Derive the channel versions** from the positioning list. Each channel gets its own
    text, written for its rules and habits: a Reddit text post that stands without the link,
    a `Show HN: <name> – <what it does>` title plus the author's first comment, a short
@@ -57,9 +62,17 @@ At most two focus projects. A third one replaces one of the two.
    channels, draft path, `posted: no`, `result: -`. Tell the user what remains theirs: read,
    fix, post, come back with numbers.
 
+## Weekly nudge (unattended)
+
+`nudge.py` runs from a systemd user timer: it collects the user's own commits of the last
+seven days, asks the local LLM for three angles and sends them to the Discord webhook stored
+in `$PUBLISH_HOME/webhook`. It appends what it proposed to `nudges.md`; read that file in
+step 3 and reconsider its pick rather than trusting it. `nudge.py --dry-run` prints instead
+of sending.
+
 ## Voice
 
-First person, plain, concrete. What was built, why, what it measured, where it fails. State
+For channel posts (the site has its own rules, above). First person, plain, concrete. What was built, why, what it measured, where it fails. State
 that the code is AI-assisted when relevant. No hype words, no "excited to announce", no
 emoji bullets, no call to action beyond one link. If a claim has no number or screenshot
 behind it, cut it or go get the number.

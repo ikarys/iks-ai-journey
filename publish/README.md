@@ -11,3 +11,14 @@ It never posts and never creates accounts: the human reads, fixes and posts.
 State is kept in `${PUBLISH_HOME:-~/.agents/publish}` (`log.md`, `drafts/`).
 
 Needs: a local OpenAI-compatible LLM for the drafting (optional; the agent writes the draft itself when it is down).
+
+## Weekly nudge
+
+`nudge.py` (stdlib, reuses `rethink/ask_local.py`) sends three angles from the week's own commits to a Discord webhook. Put the webhook URL alone in `~/.agents/publish/webhook` (`chmod 600`), then run it from a systemd user timer or cron:
+
+```bash
+python3 publish/nudge.py --dry-run    # print instead of sending
+python3 publish/nudge.py --self-test
+```
+
+It only proposes; the choice and the writing happen in a `/publish` session.
