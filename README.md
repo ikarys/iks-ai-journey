@@ -9,6 +9,7 @@ Personal agent skills for Claude Code and compatible agents. One folder per skil
 | [`vibecoding-init`](vibecoding-init/README.md) | Bring a repository under the Vibecoding Convention: declaration, disclosure, contribution policy, hooks, audit directory. | `vibecheck` and the convention's `templates/`. |
 | [`vibecoding-contribute`](vibecoding-contribute/README.md) | Pre-flight of a PR, issue or vulnerability report to a project you do not maintain. | Nothing beyond the agent. |
 | [`vibecoding-release`](vibecoding-release/README.md) | Release check: `vibecheck --strict`, audit reports present and decided, declaration matches the repository, release note with a named approver. | `vibecheck`; the audit agents for a missing report. |
+| [`publish`](publish/README.md) | Weekly publishing coach: turns the week's commits into one drafted piece (French, then English, per channel) and logs what each post produced. Never posts. | A local OpenAI-compatible LLM for drafting (optional). |
 
 ## Install
 
@@ -16,7 +17,7 @@ Clone the repository, then link each skill folder into your agent's skills direc
 
 ```bash
 git clone https://github.com/ikarys/iks-agents-skills ~/workspace/iks-agents-skills
-for s in rethink code-audit vibecoding-init vibecoding-contribute vibecoding-release; do
+for s in rethink code-audit vibecoding-init vibecoding-contribute vibecoding-release publish; do
   ln -s ~/workspace/iks-agents-skills/$s ~/.agents/skills/$s
   ln -s ~/.agents/skills/$s ~/.claude/skills/$s
 done
