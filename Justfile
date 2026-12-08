@@ -1,6 +1,13 @@
+set dotenv-load
+
 # Repository checks: lint, size budget, one rule = one place.
 check:
     SKIP=markdownlint pre-commit run --all-files
     npx -y markdownlint-cli@0.44.0 --config .markdownlint.yaml "**/*.md"
     test "$(wc -l < global/AGENTS.md)" -le 80 || { echo "global/AGENTS.md exceeds 80 lines"; exit 1; }
     python3 scripts/check-duplicates.py
+    python3 scripts/test_mine_rules.py
+
+# Instructions repeated across agent transcripts, to triage with /learn (semantic if MINE_LLM_URL is set).
+mine *args:
+    python3 scripts/mine-rules.py {{args}}

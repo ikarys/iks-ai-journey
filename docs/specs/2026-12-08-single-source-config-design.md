@@ -131,6 +131,10 @@ Remaining:
    Fix `scripts/check-branch.sh`: only guard files inside the repo (it currently blocks
    writes anywhere, e.g. `~/.claude/plans/`).
 3. Commands + `/learn` + `just mine`.
+   Done 2026-12-08. Lexical grouping found only verbatim repeats on real transcripts, so `just mine`
+   groups candidates semantically through an optional OpenAI-compatible endpoint (`MINE_LLM_URL`),
+   with lexical grouping as the fallback. Probes: `/feat` with every field asks nothing; with `goal`
+   missing it asks for `goal` only; the `fields` key does not break command loading.
 4. `project-template/` + `vibecoding-init` calls copier (`uvx copier`, no global install).
 5. `just install` / `drift` / `update`, Windows copies, opencode/pi/Cursor adapters.
    Only here is `~/.claude` touched, after explicit approval.
