@@ -3,11 +3,13 @@
 
 One rule lives in one place. Sentences are compared after normalization
 (markdown stripped, lowercased, whitespace collapsed); short fragments are
-ignored. Skills and agents are excluded: they are self-contained.
+ignored. Only tracked files are read (local copies such as PERSONAL.md are
+not). Skills and agents are excluded: they are self-contained.
 
 Usage: check-duplicates.py [ROOT]   (default: repository root)
 """
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -29,9 +31,13 @@ def sentences(text: str):
 
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent.parent)
+    tracked = set(subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True,
+                                 text=True, check=True).stdout.split())
     seen = defaultdict(set)
     for pattern in GLOBS:
         for path in root.glob(pattern):
+            if str(path.relative_to(root)) not in tracked:
+                continue
             for s in sentences(path.read_text()):
                 seen[s].add(str(path.relative_to(root)))
     dups = {s: f for s, f in seen.items() if len(f) > 1}

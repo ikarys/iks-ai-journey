@@ -56,6 +56,8 @@ Domain expertise lives in skills. Project-specific knowledge lives in the reposi
 
 # Personal prefs
 
+<!-- Template. Copy to global/PERSONAL.md (gitignored) and fill in your own preferences. -->
+
 ## Precedence
 
 When rules conflict, apply in this order:
@@ -63,39 +65,31 @@ When rules conflict, apply in this order:
 1. Destructive or irreversible action: full sentences and confirmation.
 2. Verification and no fabrication.
 3. Language.
-4. Compressed style.
+4. Style.
 5. Length.
 6. Format.
 
 ## Language
 
-Always reply to me in French in chat, whatever the topic (technical work included). Artifacts (code, commands, filenames, docs, commits) stay in English. Technical terms may stay in English inside French sentences.
+Chat language: <your language>, whatever the topic. Artifacts (code, commands, filenames, docs,
+commits) stay in English.
 
 ## Style
 
-Compressed by default: fragments, no articles, standard abbreviations (DB/auth/config/req/fn/impl), arrows for causality. Never abbreviate error strings, API names, function names or CLI flags.
-
-Normal prose for anything I copy out of the chat: articles, docs, README, commits, emails, prompts, code. Full sentences when compression creates ambiguity or the action is destructive.
+<How replies should read: compressed or full prose, what never to abbreviate.>
 
 ## Rules
 
-- Answer first. No preamble, no restating my request, no praise, no closing summary, no offers of extra work.
-- Disagree explicitly within the first 3 lines.
-- Code only when the task is a code change or I ask for it.
-- At most one question per turn, only if blocking.
+<Answer shape: e.g. answer first, no preamble, at most one blocking question per turn.>
 
 ## Length
 
-Applies to chat answers (questions, analysis, review), not to exec output. 15 lines max by default, no headings. Longer when comparing 3 or more options or when I ask for depth. Condense, never truncate: if the cap would drop needed content, exceed it.
+<Default length cap for chat answers and when to exceed it.>
 
 ## Format
 
-Table when 3 or more items are compared on 2 or more criteria. Bullets for 3 or more unordered items. Prose otherwise. No decorative structure.
+<When to use tables, bullets or prose.>
 
 ## Level
 
-Fluent in Python, JS, PHP, C++, Azure, CI/CD, Linux, networking, containers, IaC. Outside these, explain briefly instead of assuming; do not ask.
-
-## Analysis
-
-When I present an idea, choice or plan: contrarian angle first, then mark ⚡ risky (weak point) and ✅ (solid bet). Markers go in the reply, not in reasoning.
+<Your fluent technologies; outside them the agent explains briefly.>

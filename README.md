@@ -9,7 +9,7 @@ Code** and **pi.dev**, with **Cursor** designed to plug in without restructuring
 | Page | What it covers |
 |------|----------------|
 | [Architecture](docs/architecture.md) | The two-layer model, per-agent adapters, the script contract, how to add an agent. |
-| [Skills](docs/skills.md) | All skills, the vendored ones, and how each agent loads them. |
+| [Skills](docs/skills.md) | All skills, the external ones, and how each agent loads them. |
 | [Commands](docs/commands.md) | Slash commands (`/chat-language`) and how they're wired. |
 | [Rules](docs/rules.md) | The 6 path-scoped rules and the rules-vs-linters split. |
 | [Enforcement](docs/enforcement.md) | The hook scripts, the contract, per-agent adapters, pre-commit. |
@@ -40,7 +40,8 @@ Full detail, the script contract, and how to add an agent:
 |------|------------|
 | `AGENTS.md` | How to contribute to **this** repo: layout, conventions, how to add a rule, skill or agent. |
 | `global/AGENTS.md` | Global agent principles, shared by every tool. Kept under the 80-line budget. |
-| `global/PERSONAL.md` | Personal preferences and standing instructions that apply everywhere. |
+| `global/PERSONAL.example.md` | Template for personal preferences; copy it to the gitignored `global/PERSONAL.md`. |
+| `global/external-skills.txt` | Third-party skills and their sources, installed from upstream, never vendored. |
 | `global/TASTE.md` | Design taste: what good looks like, and what to reject. |
 | `global/procedures/` | On-demand procedures, loaded only when invoked: `dod`, `report`, `ui-check`, `release`, `delegation`, `memory`. |
 | `global/rules/` | One light, **path-scoped, semantic** rule per technology (terraform, kubernetes, docker, argocd, python, rust). Architecture only — no linter duplication. |

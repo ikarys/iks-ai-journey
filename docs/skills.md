@@ -10,9 +10,6 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [adr](../global/skills/adr/) | Generate an Architecture Decision Record in MADR format — one decision, options, rationale. Tool-neutral. |
 | [agentsmd-generator](../global/skills/agentsmd-generator/) | Generate a production-grade `AGENTS.md` by reading the repo. Auto-detects `--dev` / `--iac` / `--gitops`. |
 | [code-audit](../global/skills/code-audit/) | One-pass code quality and architecture audit producing the two reports the Vibecoding Convention requires: architecture and security. |
-| [copy-editing](../global/skills/copy-editing/) | Edit, tighten, proofread or refresh existing copy without rewriting from scratch; every edit removes AI tells. Point edits stay point edits. |
-| [copywriting](../global/skills/copywriting/) | Write or rewrite page copy (homepage, landing, pricing, feature) and choose the headline or promise to lead with; claims must be supportable. |
-| [cro](../global/skills/cro/) | Raise conversions on a page or form: what to change first, which field or element to add or remove. |
 | [git-smart-commit](../global/skills/git-smart-commit/) | Group working-tree changes into coherent Conventional Commits after validation. Not for push, rebase, merge or history rewriting. |
 | [jira-ticket-creation](../global/skills/jira-ticket-creation/) | Generate a Jira ticket (title + description) from a short subject; auto-detects the ticket type. |
 | [mem0](../global/skills/mem0/) | The user's central memory shared across agents: recall preferences and project facts, store or correct durable user-stated facts. |
@@ -24,11 +21,11 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [vibecoding-init](../global/skills/vibecoding-init/) | Put a project under the Vibecoding Convention: declaration, disclosure, contribution policy, hooks, audit directory, then stop for the human to commit. |
 | [vibecoding-release](../global/skills/vibecoding-release/) | Run the convention's release check before a version: `vibecheck --strict`, decided audit reports, matching declaration, release note with a named approver. |
 
-## Vendored
+## External skills
 
-`copywriting`, `copy-editing` and `cro` come from a third-party skill library.
-They keep their upstream formatting and are excluded from markdownlint through
-`.markdownlintignore`. Refresh them as a unit; do not restyle them in place.
+Third-party skills are never vendored. [`global/external-skills.txt`](../global/external-skills.txt)
+lists each one with its source (archify, impeccable, and copywriting, copy-editing, cro from
+marketingskills); they are installed from there.
 
 ## Requirements
 

@@ -1,0 +1,7 @@
+# Third-party skills: installed from their source, never vendored here.
+# Format: <skill>  <source>
+archify        https://github.com/tt-a1i/archify
+impeccable     https://github.com/pbakaus/impeccable
+copywriting    https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting
+copy-editing   https://github.com/coreyhaines31/marketingskills/tree/main/skills/copy-editing
+cro            https://github.com/coreyhaines31/marketingskills/tree/main/skills/cro

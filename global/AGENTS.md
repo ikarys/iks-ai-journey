@@ -1,6 +1,6 @@
 # Global agent instructions
 
-Communication style and personal prefs: `PERSONAL.md`. Design taste: `TASTE.md`. Procedures in
+Communication style and personal prefs: `PERSONAL.md` (local copy of `PERSONAL.example.md`). Design taste: `TASTE.md`. Procedures in
 `procedures/`, loaded when needed. A machine-local file may add environment facts (forge, endpoints,
 services) and wins for those facts only.
 

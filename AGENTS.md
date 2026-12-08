@@ -13,4 +13,4 @@ tool and machine; see `docs/architecture.md`.
 
 Integration branch: `main`.
 
-- Merge: <TO BE DECIDED>
+- Merge: the agent pushes the branch; the user merges into `main`.
