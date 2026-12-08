@@ -9,7 +9,7 @@ Code** and **pi.dev**, with **Cursor** designed to plug in without restructuring
 | Page | What it covers |
 |------|----------------|
 | [Architecture](docs/architecture.md) | The two-layer model, per-agent adapters, the script contract, how to add an agent. |
-| [Skills](docs/skills.md) | The 5 skills and how each agent loads them. |
+| [Skills](docs/skills.md) | All skills, the vendored ones, and how each agent loads them. |
 | [Commands](docs/commands.md) | Slash commands (`/chat-language`) and how they're wired. |
 | [Rules](docs/rules.md) | The 6 path-scoped rules and the rules-vs-linters split. |
 | [Enforcement](docs/enforcement.md) | The hook scripts, the contract, per-agent adapters, pre-commit. |
@@ -38,18 +38,25 @@ Full detail, the script contract, and how to add an agent:
 
 | Path | What it is |
 |------|------------|
-| `AGENTS.md` | Canonical agent instructions. Read **natively by Cursor**; symlinked into Claude Code as `.claude/CLAUDE.md`. |
+| `AGENTS.md` | How to contribute to **this** repo: layout, conventions, how to add a rule, skill or agent. |
+| `global/AGENTS.md` | Global agent principles, shared by every tool. Kept under the 80-line budget. |
+| `global/PERSONAL.md` | Personal preferences and standing instructions that apply everywhere. |
+| `global/TASTE.md` | Design taste: what good looks like, and what to reject. |
+| `global/procedures/` | On-demand procedures, loaded only when invoked: `dod`, `report`, `ui-check`, `release`, `delegation`, `memory`. |
 | `global/rules/` | One light, **path-scoped, semantic** rule per technology (terraform, kubernetes, docker, argocd, python, rust). Architecture only — no linter duplication. |
-| `global/skills/` | All skills, one folder each (`SKILL.md` + optional `template.md`): `adr/`, `agentsmd-generator/`, `git-smart-commit/`, `jira-ticket-creation/`, `precommit-setup/`, `terragrunt-dry/`. |
+| `global/skills/` | All skills, one folder each (`SKILL.md` + optional `README.md` / `template.md`). Indexed in [docs/skills.md](docs/skills.md). |
 | `global/commands/` | Tool-neutral slash commands (e.g. `chat-language.md`). |
-| `.claude/CLAUDE.md` | → `../AGENTS.md` (symlink) |
-| `.claude/rules/` · `.claude/skills/` · `.claude/commands/` | → matching `../global/*` (symlinks) |
-| `.claude/agents/` | Claude subagents: `code-reviewer.md` (read-only review, `model: sonnet`) and `explore.md` (read-only broad search, `model: haiku`) — model-pinned to keep delegated work cheap. |
+| `global/agents/` | Subagents shared by every tool: `code-reviewer`, `explore`, `frontend-architecture`, `vibecoding-architecture`, `vibecoding-audit`, `vibecoding-blind-test`, `vibecoding-security` — model-pinned where the harness allows it, to keep delegated work cheap. |
+| `LOCAL.md` | Gitignored machine facts (paths, hosts, tool locations). Never committed, never shared. |
+| `.claude/CLAUDE.md` | → `../AGENTS.md` (symlink): project instructions for working on this repo |
+| `.claude/rules/` · `.claude/skills/` · `.claude/commands/` · `.claude/agents/` | → matching `../global/*` (symlinks) |
 | `.claude/settings.json` | Permissions (deny destructive/secret-reading, allow read-only) + `PreToolUse`/`UserPromptSubmit` command hooks → `scripts/*.sh`. |
 | `.pi/extensions/enforce.ts` | pi enforcement adapter: a TypeScript shim that shells out to the same `scripts/*.sh` and maps the result to pi's `{ block, reason }`. |
-| `scripts/check-branch.sh` | Block edits on `main`/`master`; escape hatch `ALLOW_MAIN_EDITS=1`. Harness-neutral (uses `git`, ignores stdin). |
+| `scripts/check-branch.sh` | Block edits on `main`/`master`; escape hatch `ALLOW_MAIN_EDITS=1`. Only guards files inside the work tree (target path read from the hook input on stdin). |
 | `scripts/check-precommit.sh` | Nudge `/precommit-setup` when no complete `.pre-commit-config.yaml`; throttled once per session via `$PRECOMMIT_SESSION_ID`. |
+| `scripts/check-duplicates.py` | Flag a rule that repeats another one; run by `just check`. |
 | `.pre-commit-config.yaml` | Git-native enforcement for **everyone** (agents + humans): Conventional Commits + `gitleaks` secret scan. |
+| `Justfile` | `just check`: git hooks, markdownlint, the 80-line budget and the duplicate-rule check. |
 | `bootstrap.sh` | Idempotently wire each selected agent: Claude symlinks, pi `skills[]` + `prompts[]`. (`.pi/extensions/` is auto-discovered by pi — nothing to wire.) |
 
 ## Setup
