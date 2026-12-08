@@ -110,6 +110,8 @@ Fixed rules are referenced, never copied → no duplication across commands.
 
 ## Open for phase 1 (AskUserQuestion with recommendation, recorded in an ADR)
 
+Resolved 2026-12-08: see [ADR-0001](../adr/adr-0001-agent-config-working-policies.md).
+
 Settled here: no model names in the repo (roles "planner / executor"); reliability first.
 Remaining:
 1. Tests: "always test backend" vs "no unit tests without approval" (rec: backend always).
