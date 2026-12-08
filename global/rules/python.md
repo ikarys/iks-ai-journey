@@ -23,3 +23,4 @@ paths:
 - **Iterators and comprehensions** for data shaping; avoid building throwaway lists
   when a generator expresses the intent.
 - Side-effect-free module import — no work at import time beyond definitions.
+- Use `uv`, with a virtualenv inside the project; never global installs.
