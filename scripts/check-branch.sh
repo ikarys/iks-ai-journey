@@ -3,7 +3,9 @@
 # PreToolUse hook — refuse edits while on a protected branch (main/master).
 #
 # Contract:
-#   * Runs before Edit/Write/NotebookEdit tool calls.
+#   * Runs before Edit/Write/NotebookEdit tool calls (tool input JSON on stdin).
+#   * Only files inside the project's work tree are guarded: writes elsewhere
+#     (e.g. ~/.claude/plans/) are always allowed.
 #   * If the current git branch is main or master, block the edit (exit 2): the
 #     message on stderr is fed back to Claude so it can branch first.
 #   * Escape hatch: set ALLOW_MAIN_EDITS=1 to permit edits on the protected branch.
@@ -22,6 +24,16 @@ fi
 # Only meaningful inside a work tree.
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   exit 0
+fi
+
+# Target file of the tool call; allow when it lies outside this work tree.
+top="$(git rev-parse --show-toplevel)"
+target="$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty' 2>/dev/null || true)"
+if [ -n "$target" ]; then
+  case "$(realpath -m "$target")" in
+    "$top"/*) ;;
+    *) exit 0 ;;
+  esac
 fi
 
 branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '')"
