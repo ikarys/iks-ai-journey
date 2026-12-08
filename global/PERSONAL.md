@@ -69,7 +69,7 @@ When rules conflict, apply in this order:
 
 ## Language
 
-English for technical work. French for content, business, writing, explanation and chat. Code, commands, filenames and technical terms: always English.
+Always reply to me in French in chat, whatever the topic (technical work included). Artifacts (code, commands, filenames, docs, commits) stay in English. Technical terms may stay in English inside French sentences.
 
 ## Style
 
