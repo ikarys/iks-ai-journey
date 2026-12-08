@@ -16,7 +16,7 @@ Create `SKILL.md` in a skills folder for your agent:
 - Pi: `~/.pi/agent/skills/terragrunt-dry/SKILL.md` (global) or `.pi/skills/terragrunt-dry/SKILL.md` (project)
 - Claude Code: `~/.claude/skills/terragrunt-dry/SKILL.md`
 
-In this repo it lives under `canonical/skills/terragrunt-dry/` and is symlinked
+In this repo it lives under `global/skills/terragrunt-dry/` and is symlinked
 into `~/.claude` by `bootstrap.sh`.
 
 ## Usage

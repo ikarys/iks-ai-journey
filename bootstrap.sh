@@ -4,7 +4,7 @@
 #
 # Idempotent. Safe to run repeatedly.
 #
-# The canonical source of truth is AGENTS.md + canonical/. Each supported agent
+# The canonical source of truth is AGENTS.md + global/. Each supported agent
 # gets a thin adapter so it reads that source the way *it* expects. AGENTS.md is
 # already the cross-agent standard (read natively by pi.dev, opencode, Cursor),
 # so guidance needs little or nothing. Skills differ: Claude Code reads them via
@@ -47,7 +47,7 @@ center() {
 # ASCII-art banner — "IKS AI" in the ANSI Shadow figlet style (frozen here so
 # there is no runtime figlet dependency). Width ≈ 35 columns.
 banner() {
-  local w=35 tag="J O U R N E Y" sub="source: AGENTS.md + canonical/"
+  local w=35 tag="J O U R N E Y" sub="source: AGENTS.md + global/"
   printf '%s\n' \
     "" \
     "${BOLD}${MAGENTA}██╗ ██╗  ██╗ ███████╗   █████╗  ██╗${RESET}" \
@@ -132,7 +132,7 @@ interactive_select() {
 KEYS=(claude pi vscode)
 LABELS=(
   "Claude Code — .claude/ symlinks, settings.json"
-  "pi.dev      — reads AGENTS.md natively; registers canonical/skills in settings"
+  "pi.dev      — reads AGENTS.md natively; registers global/skills in settings"
   "VSCode (Win)— copy Claude config into the Windows .claude home (WSL hosts)"
 )
 
@@ -225,9 +225,10 @@ setup_claude() {
   # Project-scoped: loaded when CLI is opened inside this repo.
   step "Claude Code — project (.claude/)"
   link ".claude/CLAUDE.md" "../AGENTS.md"
-  link ".claude/rules"     "../canonical/rules"
-  link ".claude/skills"    "../canonical/skills"
-  link ".claude/commands"  "../canonical/commands"
+  link ".claude/rules"     "../global/rules"
+  link ".claude/skills"    "../global/skills"
+  link ".claude/commands"  "../global/commands"
+  link ".claude/agents"    "../global/agents"
   # .claude/settings.json (permissions + hooks) is tracked, not generated.
   ok "settings.json + hooks already tracked in .claude/"
   # The enforcement hooks (check-branch, check-precommit) bind to
@@ -236,12 +237,12 @@ setup_claude() {
   info "enforcement hooks stay project-scoped (bound to \$CLAUDE_PROJECT_DIR)"
 
   # User-global: loaded in every Claude Code session regardless of directory.
-  # Symlinks (not copies) so edits to canonical/ take effect immediately.
+  # Symlinks (not copies) so edits to global/ take effect immediately.
   step "Claude Code — global WSL home ($HOME/.claude)"
   link "$HOME/.claude/CLAUDE.md" "$repo_root/AGENTS.md"
-  link "$HOME/.claude/rules"     "$repo_root/canonical/rules"
-  link "$HOME/.claude/skills"    "$repo_root/canonical/skills"
-  link "$HOME/.claude/commands"  "$repo_root/canonical/commands"
+  link "$HOME/.claude/rules"     "$repo_root/global/rules"
+  link "$HOME/.claude/skills"    "$repo_root/global/skills"
+  link "$HOME/.claude/commands"  "$repo_root/global/commands"
   info "global — instructions and skills available in every Claude Code session"
 }
 
@@ -278,17 +279,17 @@ setup_pi() {
 
   if ! command -v jq >/dev/null 2>&1; then
     warn "jq not found — cannot register skills/prompts in $pi_settings"
-    info "add manually:  \"skills\":  [\"$repo_root/canonical/skills\"]"
-    info "               \"prompts\": [\"$repo_root/canonical/commands\"]"
+    info "add manually:  \"skills\":  [\"$repo_root/global/skills\"]"
+    info "               \"prompts\": [\"$repo_root/global/commands\"]"
     return 0
   fi
 
   mkdir -p "$(dirname "$pi_settings")"
   [ -f "$pi_settings" ] || printf '{}\n' > "$pi_settings"
 
-  pi_register_array "$pi_settings" skills  "$repo_root/canonical/skills"
-  pi_register_array "$pi_settings" prompts "$repo_root/canonical/commands"
-  info "user-global — pi reads canonical/ directly (no copies)"
+  pi_register_array "$pi_settings" skills  "$repo_root/global/skills"
+  pi_register_array "$pi_settings" prompts "$repo_root/global/commands"
+  info "user-global — pi reads global/ directly (no copies)"
   info ".pi/extensions/enforce.ts is auto-discovered — same scripts/ as Claude"
 }
 
@@ -298,7 +299,7 @@ setup_pi() {
 # done for the WSL ~/.claude never reaches it. This copies the same user-global
 # config into the Windows .claude home: instructions, commands, skills, and the
 # security deny rules. Copies, not symlinks — Windows processes don't follow
-# WSL symlinks across /mnt/c. Re-run bootstrap after editing canonical/ to
+# WSL symlinks across /mnt/c. Re-run bootstrap after editing global/ to
 # refresh them. No-op when there is no Windows drive (plain Linux / CI).
 setup_vscode() {
   step "VSCode (Windows host) — Claude Code config"
@@ -334,18 +335,18 @@ setup_vscode() {
   mkdir -p "$claude_dir"
 
   # Global instructions (read as ~/.claude/CLAUDE.md), plus user-global commands
-  # and skills. Replace dirs wholesale so deletions in canonical/ propagate.
+  # and skills. Replace dirs wholesale so deletions in global/ propagate.
   cp -f "AGENTS.md" "$claude_dir/CLAUDE.md"
   ok "copied ${BOLD}AGENTS.md${RESET} ${DIM}->${RESET} $claude_dir/CLAUDE.md"
   rm -rf "$claude_dir/commands" "$claude_dir/skills"
-  cp -rf "canonical/commands" "$claude_dir/commands"
-  cp -rf "canonical/skills"   "$claude_dir/skills"
-  ok "copied ${BOLD}canonical/{commands,skills}${RESET} ${DIM}->${RESET} $claude_dir/"
+  cp -rf "global/commands" "$claude_dir/commands"
+  cp -rf "global/skills"   "$claude_dir/skills"
+  ok "copied ${BOLD}global/{commands,skills}${RESET} ${DIM}->${RESET} $claude_dir/"
 
   # Same security deny rules the CLI's WSL home gets.
   _claude_merge_deny "$claude_dir/settings.json"
 
-  info "copies, not symlinks — re-run bootstrap after editing canonical/"
+  info "copies, not symlinks — re-run bootstrap after editing global/"
   info "project hooks stay in the repo's .claude/ (loaded when you open the repo)"
 }
 

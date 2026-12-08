@@ -68,7 +68,7 @@ permissions) live in `.claude/` and are Claude Code-only — this file is guidan
 
 ## Rules & linters — separation of concerns
 
-- `canonical/rules/` holds **semantic / architectural** guidance only, path-scoped
+- `global/rules/` holds **semantic / architectural** guidance only, path-scoped
   per technology.
 - **Rules never duplicate linters.** Syntax, formatting, and style belong to the
   toolchain in hooks: `terraform fmt`/`tflint`/`tfsec`, `ruff`, `clippy`, `hadolint`,

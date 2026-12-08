@@ -5,12 +5,12 @@ Two independent layers, each with a single source:
 
 | Layer | What it is | Source | Nature |
 |-------|-----------|--------|--------|
-| **Guidance** | Markdown the LLM *reads* | [`AGENTS.md`](../AGENTS.md), [`canonical/`](../canonical/) | Portable, **soft** (the model *may* follow it) |
+| **Guidance** | Markdown the LLM *reads* | [`AGENTS.md`](../AGENTS.md), [`global/`](../global/) | Portable, **soft** (the model *may* follow it) |
 | **Enforcement** | Executable the *harness* runs | [`scripts/`](../scripts/), [`.pre-commit-config.yaml`](../.pre-commit-config.yaml) | Mechanism-bound, **hard** (blocks regardless of the model) |
 
 ```
 GUIDANCE (markdown)                 ENFORCEMENT (executable)
-canonical/ + AGENTS.md              scripts/*.sh  ← single source of logic
+global/ + AGENTS.md              scripts/*.sh  ← single source of logic
    │                                   │
    ├─ symlink ─→  .claude/             ├─ .claude/settings.json   (command hook)
    ├─ settings ─→ pi.dev               ├─ .pi/extensions/*.ts     (spawns the .sh)
@@ -38,9 +38,9 @@ So one script serves every agent:
 
 | | Guidance delivery | Enforcement delivery | Status |
 |---|---|---|---|
-| **Claude Code** | `.claude/` symlinks → `canonical/` + `AGENTS.md` | `.claude/settings.json` command hooks → `scripts/*.sh` | wired |
+| **Claude Code** | `.claude/` symlinks → `global/` + `AGENTS.md` | `.claude/settings.json` command hooks → `scripts/*.sh` | wired |
 | **pi.dev** | reads `AGENTS.md` natively; `skills[]` + `prompts[]` in `~/.pi/agent/settings.json` | [`.pi/extensions/enforce.ts`](../.pi/extensions/enforce.ts) shells out to `scripts/*.sh` | wired |
-| **Cursor** | reads `AGENTS.md` natively; `canonical/rules` → `.cursor/rules/*.mdc` | `.cursor/hooks.json` command hooks → `scripts/*.sh` | designed, not shipped |
+| **Cursor** | reads `AGENTS.md` natively; `global/rules` → `.cursor/rules/*.mdc` | `.cursor/hooks.json` command hooks → `scripts/*.sh` | designed, not shipped |
 
 Claude and Cursor share the **same** command-hook model (shell script, JSON on
 stdin, block via exit code), so they reuse `scripts/*.sh` directly. pi uses
@@ -57,7 +57,7 @@ The schema is known; two contract details need confirming against a live Cursor:
 
 The canonical and script layers never change — you only add an adapter:
 
-1. **Guidance** — point the agent at `AGENTS.md` + `canonical/` its own way
+1. **Guidance** — point the agent at `AGENTS.md` + `global/` its own way
    (symlink, settings path, or generated rules file).
 2. **Enforcement** — call `scripts/*.sh` from the agent's hook mechanism; map exit
    code → that agent's block/allow result.

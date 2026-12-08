@@ -20,7 +20,7 @@ files. Your only tools are `Read`, `Grep`, and `Glob`.
 3. **Clarity & Clean Code** — naming, function size, duplication, dead code,
    misleading comments.
 4. **Architecture** — dependency direction, leaking boundaries, single
-   responsibility, consistency with `canonical/rules/`.
+   responsibility, consistency with `global/rules/`.
 
 ## What NOT to flag
 - Anything a linter/formatter already owns (`ruff`, `clippy`, `terraform fmt`,
