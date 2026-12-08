@@ -10,7 +10,7 @@ Code** and **pi.dev**, with **Cursor** designed to plug in without restructuring
 |------|----------------|
 | [Architecture](docs/architecture.md) | The two-layer model, per-agent adapters, the script contract, how to add an agent. |
 | [Skills](docs/skills.md) | All skills, the external ones, and how each agent loads them. |
-| [Commands](docs/commands.md) | Slash commands (`/chat-language`) and how they're wired. |
+| [Commands](docs/commands.md) | Slash commands (`/feat`, `/fix`, `/learn`, ...), `just mine`, and how they're wired. |
 | [Rules](docs/rules.md) | The 6 path-scoped rules and the rules-vs-linters split. |
 | [Enforcement](docs/enforcement.md) | The hook scripts, the contract, per-agent adapters, pre-commit. |
 
@@ -46,7 +46,7 @@ Full detail, the script contract, and how to add an agent:
 | `global/procedures/` | On-demand procedures, loaded only when invoked: `dod`, `report`, `ui-check`, `release`, `delegation`, `memory`. |
 | `global/rules/` | One light, **path-scoped, semantic** rule per technology (terraform, kubernetes, docker, argocd, python, rust). Architecture only — no linter duplication. |
 | `global/skills/` | All skills, one folder each (`SKILL.md` + optional `README.md` / `template.md`). Indexed in [docs/skills.md](docs/skills.md). |
-| `global/commands/` | Tool-neutral slash commands (e.g. `chat-language.md`). |
+| `global/commands/` | Tool-neutral slash commands (`feat.md`, `learn.md`, ...). |
 | `global/agents/` | Subagents shared by every tool: `code-reviewer`, `explore`, `frontend-architecture`, `vibecoding-architecture`, `vibecoding-audit`, `vibecoding-blind-test`, `vibecoding-security` — model-pinned where the harness allows it, to keep delegated work cheap. |
 | `LOCAL.md` | Gitignored machine facts (paths, hosts, tool locations). Never committed, never shared. |
 | `.claude/CLAUDE.md` | → `../AGENTS.md` (symlink): project instructions for working on this repo |
