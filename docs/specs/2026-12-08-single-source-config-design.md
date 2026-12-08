@@ -76,7 +76,8 @@ reusing its link/merge helpers but **without the `rm -rf`** (back up, or refuse,
 Hooks guarded so they work everywhere: `command -v mem0-recall >/dev/null && mem0-recall hook || true`
 (same pattern as the existing impeccable hooks). Machine-specific settings (`autoMode`
 text, theme) stay in `settings.local.json`, never in the repo.
-To verify in phase 2: Claude Code behaviour when an `@import` target is missing.
+Verified in phase 2 (2026-12-08): Claude Code silently skips a missing `@import` target and
+loads the rest of the file, so importing the optional local env file is safe.
 
 ## Daily usage
 
