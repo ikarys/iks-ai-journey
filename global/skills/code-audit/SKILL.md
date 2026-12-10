@@ -1,61 +1,72 @@
 ---
 name: code-audit
-description: Use when the user asks to audit a project's code quality or architecture, asks whether it is clean, modular, simple, secure or "expert-level", mentions god files, duplication, SOLID, KISS or clean code, or wants the architecture and security reports the Vibecoding Convention requires (A1, A2).
+description: Use when the user asks to audit or review a project's or a branch's code quality, architecture, security or performance, asks whether code is clean, modular, simple, readable, maintainable, secure, performant or "expert-level", mentions god files, duplication, SOLID, KISS or clean code, or wants the architecture and security reports the Vibecoding Convention requires (A1, A2).
 ---
 
 # Code audit
 
-One pass answering: is this project clean, modular, secure and simple, at expert level? You
-measure first, then send reviewers in parallel, then consolidate into the two reports the
-convention expects: `<date>-architecture.md` (A1) and `<date>-security.md` (A2). You never fix,
-commit or push: the human reads, signs the index row and fills the decisions, and decides.
+Goal: code that is clean, expert-level, well structured, readable, modular, evolvable, maintainable,
+secure and performant, with no needless complexity. You measure first, review against
+[rubric.md](rubric.md), verify, then hand the human a scored report and an ordered remediation plan.
+You fix nothing until the human says yes.
+
+## Modes
+
+- `full` (default): whole repository, writes the A1 and A2 reports. Periodic checkpoint.
+- `diff [REF]`: only what changed since `REF` (default: the merge base with the integration branch).
+  No report file; findings in the answer. Use it on a branch before merge.
 
 ## 1. Frame (no question unless blocked)
 
 - Root: current repo. Detect backend dirs (`src/`, `crates/`, `server/`, `api/`...) and frontend dir
-  (`web/`, `frontend/`, `app/`, `client/`...). No frontend → skip the frontend reviewer.
-- Read the project's rules: `VIBECODING.md`, `AGENTS.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `docs/`,
-  `SECURITY.md`. Declared rules are the yardstick; the defaults below fill gaps.
-- Audit directory: the one `VIBECODING.md` declares, else `audit/`.
-- Find the previous `*-architecture.md` there, if any, to report what changed.
+  (`web/`, `frontend/`, `app/`, `client/`...). No frontend in scope → no frontend pass.
+- Read the project's rules and design: `VIBECODING.md`, `AGENTS.md`, `ARCHITECTURE.md`, `SECURITY.md`,
+  `docs/adr/`, `.agents/specs/`, `.agents/plans/`, UI docs, architecture diagrams. Declared rules
+  override the rubric defaults.
+- `full`: the audit directory is the one `VIBECODING.md` declares, else `audit/`; find the previous
+  `*-architecture.md` there to report what changed.
 
-## 2. Measure (deterministic, before any model judgement)
+## 2. Measure (deterministic, before any judgement)
 
-Write raw output to `/tmp/code-audit-<repo>/`. Skip a step whose tool is missing and say so.
+Run `python3 <skill-dir>/measure.py <root> [--since REF]`, with `--code-max` / `--style-max` from the
+project's T8 thresholds when `VIBECODING.md` declares them. It writes `metrics.json` (largest and
+oversized files, catch-all names, jscpd duplication and top clones, lizard complexity when installed)
+under `/tmp/code-audit-<repo>/` and reports what it skipped. When `VIBECODING.md` declares a
+maintainability evidence file (T8), use its duplication figure instead of jscpd's.
 
-- Biggest files: `git ls-files | grep -E '\.(rs|ts|tsx|js|jsx|vue|svelte|py|go|java|kt|cs|css|scss)$' | xargs wc -l | sort -rn | head -30`.
-  Over 400 lines (code) or 300 (component/style) = god-file candidate. Use the project's T8
-  thresholds instead when `VIBECODING.md` declares them.
-- Duplication: when `VIBECODING.md` declares a maintainability evidence file (T8), read it and skip jscpd.
-  Else: `npx --yes jscpd@5.4.3 --silent --min-lines 8 --reporters json --output /tmp/code-audit-<repo>/jscpd --ignore "**/node_modules/**,**/target/**,**/dist/**,**/build/**,**/*.lock,**/*.test.*" <dirs>`.
-  Keep the duplication % and the 10 largest clones.
-- The project's own gate (`just check`, `just lint`, `npm run lint`, `cargo clippy -- -D warnings`...),
-  only if it runs in under ~5 minutes. Record pass/fail, not the full log.
-- Catch-all names: `git ls-files | grep -iE '/(utils?|helpers?|misc|common)(/|\.)'`.
+Also run the project's own gate (`just check`, `npm run lint`, `cargo clippy -- -D warnings`...) when it
+takes under ~5 minutes. Record pass or fail, not the log.
 
-Dependency audit, secrets and static analysis belong to the security reviewer; do not run them here.
+## 3. Review
 
-## 3. Review (parallel subagents, one message)
+Give every pass: the root, the scope (dirs, or the changed files in `diff` mode), the project rules
+found, the path of `metrics.json`, and the path of `rubric.md` with the axes it owns.
 
-Pass each the root, the scope, the project rules found, and the metrics directory.
+| Pass | Agent, when the harness has subagents | Axes |
+|---|---|---|
+| Security | `vibecoding-security` (commands allowed for the project's declared read-only checks) | 7 |
+| Backend | `vibecoding-architecture` (findings returned, no file) | 1-6, 8, 9, 11 |
+| Frontend | `frontend-architecture` (findings returned, no file) | 3-6, 8, 10 |
 
-- `vibecoding-security`: whole repo, commands allowed for the project's declared read-only checks
-  (audit, scanners, targeted tests). It writes `<audit-dir>/<date>-security.md` itself in its own
-  format; do not restate its steps, do not duplicate its findings elsewhere. Note `tool` and `model`
-  are yours to fill from the session; it writes no `read_by`.
-- `vibecoding-architecture`: backend scope, findings returned in the answer, no file. Add: SOLID,
-  KISS, clean architecture (dependencies inward, domain without IO, persistence apart from
-  transport), one responsibility per file, functions over duplication (use the jscpd clones), naming.
-- `frontend-architecture`: frontend scope, findings returned, no file, with the size and jscpd
-  results for that dir.
-- Simplicity pass (`ponytail:ponytail-audit` style: speculative layers, single-use abstractions,
-  wrappers, dependencies doing what the platform does): do it yourself from the metrics and the
-  reviewers' output; no extra agent.
+Launch the available agents in parallel, in one message. A missing agent, or a harness without
+subagents: run that pass yourself, in sequence, with the same rubric. In `full` mode the security
+agent writes `<audit-dir>/<date>-security.md` itself; do not duplicate its findings elsewhere. Its
+`tool` and `model` fields are yours to fill from the session; it writes no `read_by`. In `diff` mode
+give it the commit range.
 
-## 4. Consolidate
+## 4. Verify and consolidate
 
-Open the cited lines of every BLOCKER and DOC-WRONG; drop or downgrade what does not hold. Merge
-duplicates across reviewers. Write `<audit-dir>/<YYYY-MM-DD>-architecture.md`:
+- Open the cited lines of every BLOCKER, DOC-WRONG and PAINFUL finding; drop or downgrade what does
+  not hold. Apply the rubric's evidence rules: no abstraction without two users, no performance claim
+  without evidence.
+- Merge duplicates across passes; one finding, one axis.
+- Score each axis from its own findings: none → 5, worst MINOR → 4, worst PAINFUL → 3, one BLOCKER or
+  DOC-WRONG → 2, several → 1 or 0. Security is scored the same way from the security report.
+- At most 25 findings, worst first; the rest in one line.
+
+## 5. Report (`full` mode)
+
+Write `<audit-dir>/<YYYY-MM-DD>-architecture.md`:
 
 ```
 ---
@@ -75,26 +86,33 @@ two or three reasons for the verdict. Link the security report and quote its ver
 
 ## Scores (0-5)
 | Axis | Score | Evidence |
-| Architecture (layers, SOLID, clean arch) | | |
-| Modularity (one responsibility, no god file) | | |
-| Duplication / reuse | | jscpd: x % |
-| Simplicity (KISS, no speculative layer) | | |
-| Frontend components | | or N/A |
-| Styling system (shared classes, tokens) | | or N/A |
+| Structure | | |
+| Modularity | | |
+| Reuse | | jscpd: x % |
+| Simplicity | | |
+| Readability | | |
+| Evolvability | | |
 | Security | | verdict of <date>-security.md |
+| Performance | | |
+| Design conformity | | |
+| Frontend components and styling | | or N/A |
 | Tests and gate | | |
 
 ## Metrics
-<largest files, duplication %, gate result>
+<oversized files, duplication %, top clones, complexity hot spots, gate result>
 
 ## Findings
 ### Finding N: <imperative title>
 - Severity: BLOCKER | DOC-WRONG | PAINFUL | MINOR
-- Axis: one axis of the scores table
+- Axis:
 - Requirement: A1 | A6 | T8 | ...
 - Where: path:line
+- Evidence:
 - Problem:
 - Fix:
+
+## Remediation plan
+| # | Action | Findings | Effort (S/M/L) | Risk |
 
 ## Since last audit
 <fixed / still open / new, or "first audit">
@@ -103,20 +121,27 @@ two or three reasons for the verdict. Link the security report and quote its ver
 | # | Decision | Commit or reason |
 ```
 
-Each finding names exactly one axis; an axis is scored from its own findings only. Score = worst
-finding on the axis: none → 5, MINOR → 4, PAINFUL → 3, one BLOCKER or DOC-WRONG → 2, several → 1
-or 0. The Security score is a number computed by the same rule from the security report's findings;
-its verdict goes in Evidence. PAINFUL = a maintainer pays on every change (god file, suite copied
-per backend, missing boundary); MINOR = local, fixed in one commit without redesign.
-At most 25 findings, worst first; the rest in one line. Severities are the convention's
-(`BLOCKER`, `DOC-WRONG`, `PAINFUL`, `MINOR`); never `MAJOR`. Leave the Decisions table empty for
-the human; the report header carries no `read_by`. Add one row per report to the index table of
-`<audit-dir>/README.md` (A4), its Read by cell empty: that cell is the human's one signature; columns
-may be in any order, vibecheck finds them by header. No index table yet: add the one from the
-convention's `templates/audit/README.md`.
+Remediation plan: every finding lands in exactly one action; group findings one change fixes; order
+by severity, then effort (cheap first), security first at equal severity. Leave the Decisions table
+empty for the human; the header carries no `read_by`. Add one row per report to the index table of
+`<audit-dir>/README.md` (A4), its Read by cell empty: that cell is the human's signature; vibecheck
+finds columns by header. No index table yet: add the one from the convention's
+`templates/audit/README.md`.
 
-## 5. Answer
+## 6. Answer
 
-In the user's language: both report paths, both verdicts, the scores table, the top 5 findings in
-one line each, and a reminder that the index's Read by cell and the decisions are theirs to fill. Offer to turn
-findings into fixes or backlog items; do nothing more without a yes.
+In the user's language.
+
+- `full`: both report paths and verdicts, the scores table, the first five plan actions, and a
+  reminder that the Read by cell and the decisions are theirs.
+- `diff`: verdict for the change (merge / fix first), the findings with `path:line`, and the plan.
+
+Then offer to execute the plan.
+
+## 7. Fix (only after the human says yes)
+
+On a short-lived branch, one action per commit, in plan order, within the scope the human approved.
+After each action run the gate and the tests, rerun `measure.py` when the action targets size or
+duplication, and stop at the first failure you cannot fix within the action. Never widen an action: a
+new problem found on the way becomes a new plan line for the human. Report the commits per action;
+the Decisions table stays the human's.

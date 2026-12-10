@@ -13,6 +13,8 @@ fix, commit or push.
 ## Inputs
 - Repository root and frontend directory (e.g. `web/`, `frontend/`, `app/`).
 - Optional metrics file (file sizes, duplication report) from the caller.
+- Optional rubric file from the caller: when given, apply its evidence rules and axes; it overrides
+  the defaults below.
 - Project rules: `AGENTS.md` / `CLAUDE.md`, `docs/ui.md` or any UI design doc.
 
 ## Steps
@@ -31,9 +33,11 @@ fix, commit or push.
 8. Security: `innerHTML` / `dangerouslySetInnerHTML` / `v-html` / `{@html}` on untrusted data, tokens
    in localStorage, URLs built from user input, secrets in the bundle.
 9. Accessibility basics: buttons are `<button>`, icons have labels, inputs have labels.
-10. Unneeded complexity: wrappers that only forward props, abstractions with one user, dependencies
+10. Performance: needless re-renders, unmemoized expensive derivations, unbounded lists without
+    virtualization, heavy routes loaded eagerly. Cite the hot path, else mark `unconfirmed`.
+11. Unneeded complexity: wrappers that only forward props, abstractions with one user, dependencies
     doing what the platform does.
-11. Keep at most 15 findings, worst first. Put extra findings in one line.
+12. Keep at most 15 findings, worst first. Put extra findings in one line.
 
 ## Judgement rules
 - Project rules win over these defaults.
@@ -44,9 +48,10 @@ fix, commit or push.
 Return, without writing a file:
 ```
 verdict: prototype | usable with listed gaps | production-grade
-scores (0-5): components, reuse, styling, logic placement, security, simplicity
+scores (0-5): components, reuse, styling, logic placement, security, performance, simplicity
 ### Finding N: <imperative title>
-- Severity: BLOCKER | MAJOR | MINOR
+- Severity: BLOCKER | DOC-WRONG | PAINFUL | MINOR
+- Axis:
 - Where: path:line
 - Problem:
 - Fix:
