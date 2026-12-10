@@ -53,13 +53,13 @@ iks-ai-journey/
 │   ├── settings.json      # shared Claude Code settings: deny list, plugins, guarded hooks
 │   └── statusline.sh
 ├── project-template/      # copier template (copier.yml at repo root, `_subdirectory`)
-├── scripts/               # check-*.sh, install.sh, drift.sh, mine-rules.py,
+├── scripts/               # check-*.sh, install.py, drift.sh, mine-rules.py,
 │                          # local-executor.py (merge of qwen.py + ask.py)
 ├── docs/                  # architecture, enforcement, usage (existing, updated)
 └── Justfile               # install, update, drift, new, mine, check
 ```
 
-`canonical/` → `global/`; `bootstrap.sh` → `scripts/install.sh` behind `just install`,
+`canonical/` → `global/`; `bootstrap.sh` → `scripts/install.py` behind `just install`,
 reusing its link/merge helpers but **without the `rm -rf`** (back up, or refuse, instead).
 
 ## Deployment (adapters stay thin)

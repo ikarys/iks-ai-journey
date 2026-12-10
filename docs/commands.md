@@ -36,8 +36,9 @@ grouping. Options: `just mine --days 90 --min-sessions 3 --lexical`.
 
 | Agent | Mechanism |
 |-------|-----------|
-| **Claude Code** | `.claude/commands` → `../global/commands` symlink (created by `bootstrap.sh`) |
-| **pi.dev** | `prompts[]` array in `~/.pi/agent/settings.json` points at `global/commands` (written by `bootstrap.sh pi`) |
+| **Claude Code** | `.claude/commands` → `../global/commands` symlink (in the repo); `~/.claude/commands/*` links (by `just install`) |
+| **pi.dev** | `prompts[]` array in `~/.pi/agent/settings.json` points at `global/commands` (written by `just install pi`) |
+| **Codex / opencode** | links in `~/.codex/prompts/` / `~/.config/opencode/commands/` (by `just install`) |
 | **Cursor** | n/a in this repo |
 
 ## Caveat — argument interpolation

@@ -61,8 +61,9 @@ The canonical and script layers never change — you only add an adapter:
    (symlink, settings path, or generated rules file).
 2. **Enforcement** — call `scripts/*.sh` from the agent's hook mechanism; map exit
    code → that agent's block/allow result.
-3. Wire it in [`bootstrap.sh`](../bootstrap.sh): add a key/label to the registry and
-   a `setup_<agent>` function.
+3. Deploy it from [`scripts/install.py`](../scripts/install.py): add the tool to `TOOLS`,
+   its home to `tool_home`, an `install_<tool>` function and a test in
+   `scripts/test_install.py`.
 
 ## See also
 

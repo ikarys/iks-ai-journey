@@ -62,11 +62,12 @@ same way the skills do.
 
 | Agent | Mechanism |
 |-------|-----------|
-| **Claude Code** | `.claude/skills` → `../global/skills` symlink (created by `bootstrap.sh`) |
-| **pi.dev** | `skills[]` array in `~/.pi/agent/settings.json` points at `global/skills` (written by `bootstrap.sh pi`) |
+| **Claude Code** | `.claude/skills` → `../global/skills` symlink (in the repo); `~/.claude/skills/*` links (by `just install`) |
+| **pi.dev** | `skills[]` array in `~/.pi/agent/settings.json` points at `global/skills` (written by `just install pi`) |
+| **Codex / opencode / Fennec** | links in `~/.agents/skills/` (by `just install`) |
 | **Cursor** | n/a (Cursor has no skill concept) |
 
-Both agents read the *same* folder — no copies, no drift. `.claude/agents` is a
+Every agent reads the *same* folder — no copies, no drift. `.claude/agents` is a
 symlink to `../global/agents`, so subagents are shared the same way. See
 [Architecture](architecture.md).
 
@@ -74,5 +75,5 @@ symlink to `../global/agents`, so subagents are shared the same way. See
 
 1. Create `global/skills/<name>/SKILL.md` with frontmatter `name` + `description`.
 2. Optional `README.md` (humans) and `template.md` (skill assets).
-3. It is picked up automatically — Claude via the symlink, pi via the `skills[]`
-   path. No bootstrap change needed.
+3. In the repo it is picked up through the symlink; run `just install` once to link it
+   into the user-global dirs (pi reads the `skills[]` path directly).

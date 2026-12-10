@@ -7,7 +7,12 @@ check:
     test "$(wc -l < global/AGENTS.md)" -le 80 || { echo "global/AGENTS.md exceeds 80 lines"; exit 1; }
     python3 scripts/check-duplicates.py
     python3 scripts/test_mine_rules.py
+    python3 scripts/test_install.py
 
 # Instructions repeated across agent transcripts, to triage with /learn (semantic if MINE_LLM_URL is set).
 mine *args:
     python3 scripts/mine-rules.py {{args}}
+
+# Install the config into Claude Code, Codex, opencode, Fennec, pi (detected ones by default; --dry-run to preview).
+install *args:
+    python3 scripts/install.py {{args}}

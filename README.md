@@ -57,18 +57,29 @@ Full detail, the script contract, and how to add an agent:
 | `scripts/check-precommit.sh` | Nudge `/precommit-setup` when no complete `.pre-commit-config.yaml`; throttled once per session via `$PRECOMMIT_SESSION_ID`. |
 | `scripts/check-duplicates.py` | Flag a rule that repeats another one; run by `just check`. |
 | `.pre-commit-config.yaml` | Git-native enforcement for **everyone** (agents + humans): Conventional Commits + `gitleaks` secret scan. |
-| `Justfile` | `just check`: git hooks, markdownlint, the 80-line budget and the duplicate-rule check. |
-| `bootstrap.sh` | Idempotently wire each selected agent: Claude symlinks, pi `skills[]` + `prompts[]`. (`.pi/extensions/` is auto-discovered by pi — nothing to wire.) |
+| `Justfile` | `just check`: git hooks, markdownlint, the 80-line budget, the duplicate-rule check and the tests. `just install`: deploy the config. |
+| `scripts/install.py` | Idempotent installer for Claude Code, Codex, opencode, Fennec and pi (stdlib Python; tests in `scripts/test_install.py`). |
 
 ## Setup
 
 ```bash
-./bootstrap.sh
+just install --dry-run   # preview
+just install             # every detected tool, or e.g. `just install claude codex`
 ```
 
-Run it after every fresh clone. It is idempotent and **required on Windows**, where
-clones often don't preserve symlinks — `bootstrap.sh` recreates them. It also fixes
-executable bits. Commit-time enforcement is wired separately via `pre-commit install`
+The installer is idempotent and never deletes anything: a real file or directory in
+the way is moved to `~/backups/agent-config-install-<timestamp>/`.
+
+| Tool | What it gets |
+|------|--------------|
+| Claude Code | `~/.claude/CLAUDE.md` importing `global/AGENTS.md`, `PERSONAL.md`, `LOCAL.md` (live); skills, commands, agents linked one by one; deny rules merged into `settings.json` |
+| Codex | generated `~/.codex/AGENTS.md`; commands in `~/.codex/prompts/`; skills in `~/.agents/skills/` |
+| opencode | generated `~/.config/opencode/AGENTS.md`; commands in `commands/`; skills in `~/.agents/skills/` |
+| Fennec | global instructions set through its local API (`/api/settings`); skills in `~/.agents/skills/` |
+| pi | generated `~/.pi/agent/AGENTS.md`; `global/skills` and `global/commands` registered in `settings.json` |
+
+Generated copies (every tool but Claude) are snapshots: re-run `just install` after
+editing `global/`. Commit-time enforcement is wired separately via `pre-commit install`
 against `.pre-commit-config.yaml` (see `/precommit-setup`).
 
 ### Optional tools the hooks use (all best-effort)
@@ -94,6 +105,6 @@ Hooks skip any tool that isn't installed, so nothing here is mandatory:
 | pi.dev | `skills[]` + `prompts[]` | `.pi/extensions/enforce.ts` → `scripts/` | wired |
 | Cursor | `.cursor/rules/*.mdc` | `.cursor/hooks.json` → `scripts/` | designed |
 
-Adding a tool = one new adapter + a few lines in `bootstrap.sh`; the source of truth
+Adding a tool = one new adapter + an `install_<tool>` function in `scripts/install.py`; the source of truth
 stays untouched. See [docs/architecture.md](docs/architecture.md) for the per-agent
 details and the open Cursor questions.

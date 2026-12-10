@@ -17,7 +17,7 @@ Create `SKILL.md` in a skills folder for your agent:
 - Claude Code: `~/.claude/skills/terragrunt-dry/SKILL.md`
 
 In this repo it lives under `global/skills/terragrunt-dry/` and is symlinked
-into `~/.claude` by `bootstrap.sh`.
+into `~/.claude` by `just install`.
 
 ## Usage
 

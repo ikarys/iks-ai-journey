@@ -25,7 +25,7 @@ checks** — if a linter can catch it, the rule stays silent. See
 
 | Agent | Mechanism |
 |-------|-----------|
-| **Claude Code** | `.claude/rules` → `../global/rules` symlink (created by `bootstrap.sh`) |
+| **Claude Code** | `.claude/rules` → `../global/rules` symlink (in the repo); globally, `AGENTS.md` points at `global/rules/` |
 | **pi.dev** | read as part of the project context |
 | **Cursor** | map frontmatter `paths:` → `.cursor/rules/*.mdc` `globs:` (designed, not shipped) |
 
