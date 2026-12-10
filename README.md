@@ -41,13 +41,13 @@ Full detail, the script contract, and how to add an agent:
 | `AGENTS.md` | How to contribute to **this** repo: layout, conventions, how to add a rule, skill or agent. |
 | `global/AGENTS.md` | Global agent principles, shared by every tool. Kept under the 80-line budget. |
 | `global/PERSONAL.example.md` | Template for personal preferences; copy it to the gitignored `global/PERSONAL.md`. |
-| `global/external-skills.txt` | Third-party skills and their sources, installed from upstream, never vendored. |
+| `global/external-skills.txt` | Third-party skills and agents with their sources, installed from upstream, never vendored. |
 | `global/TASTE.md` | Design taste: what good looks like, and what to reject. |
 | `global/procedures/` | On-demand procedures, loaded only when invoked: `dod`, `report`, `ui-check`, `release`, `delegation`, `memory`. |
 | `global/rules/` | One light, **path-scoped, semantic** rule per technology (terraform, kubernetes, docker, argocd, python, rust). Architecture only — no linter duplication. |
 | `global/skills/` | All skills, one folder each (`SKILL.md` + optional `README.md` / `template.md`). Indexed in [docs/skills.md](docs/skills.md). |
 | `global/commands/` | Tool-neutral slash commands (`feat.md`, `learn.md`, ...). |
-| `global/agents/` | Subagents shared by every tool: `code-reviewer`, `explore`, `frontend-architecture`, `vibecoding-architecture`, `vibecoding-audit`, `vibecoding-blind-test`, `vibecoding-security` — model-pinned where the harness allows it, to keep delegated work cheap. |
+| `global/agents/` | Subagents shared by every tool: `code-reviewer`, `explore`, `frontend-architecture` (the `vibecoding-*` agents come from the convention, see `global/external-skills.txt`) — model-pinned where the harness allows it, to keep delegated work cheap. |
 | `LOCAL.md` | Gitignored machine facts (paths, hosts, tool locations). Never committed, never shared. |
 | `.claude/CLAUDE.md` | → `../AGENTS.md` (symlink): project instructions for working on this repo |
 | `.claude/rules/` · `.claude/skills/` · `.claude/commands/` · `.claude/agents/` | → matching `../global/*` (symlinks) |

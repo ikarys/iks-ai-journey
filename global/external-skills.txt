@@ -5,3 +5,9 @@ impeccable     https://github.com/pbakaus/impeccable
 copywriting    https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting
 copy-editing   https://github.com/coreyhaines31/marketingskills/tree/main/skills/copy-editing
 cro            https://github.com/coreyhaines31/marketingskills/tree/main/skills/cro
+vibecoding-init        https://github.com/ikarys/vibecoding-convention/tree/main/skills/vibecoding-init
+vibecoding-contribute  https://github.com/ikarys/vibecoding-convention/tree/main/skills/vibecoding-contribute
+vibecoding-release     https://github.com/ikarys/vibecoding-convention/tree/main/skills/vibecoding-release
+# Agents from the same source (copy into the tool's agents dir):
+# vibecoding-architecture, vibecoding-audit, vibecoding-blind-test, vibecoding-security
+#   https://github.com/ikarys/vibecoding-convention/tree/main/agents/claude-code

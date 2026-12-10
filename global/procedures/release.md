@@ -16,4 +16,4 @@ trusting them.
   more. No checks for the sake of checks, no CI gates or matrices that a human-written project of the
   same size would not have. Scale the charter with the project; a small tool gets a short page.
 
-Where the vibecoding convention covers the same ground, it is the reference: use `vibecoding-release`.
+Where the vibecoding convention covers the same ground, it is the reference: use `vibecoding-release` (installed from the convention).

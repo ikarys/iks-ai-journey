@@ -9,7 +9,7 @@ frontmatter `description` is the source of truth — the table below only indexe
 |-------|------|
 | [adr](../global/skills/adr/) | Generate an Architecture Decision Record in MADR format — one decision, options, rationale. Tool-neutral. |
 | [agentsmd-generator](../global/skills/agentsmd-generator/) | Generate a production-grade `AGENTS.md` by reading the repo. Auto-detects `--dev` / `--iac` / `--gitops`. |
-| [code-audit](../global/skills/code-audit/) | One-pass code quality and architecture audit producing the two reports the Vibecoding Convention requires: architecture and security. |
+| [code-audit](../global/skills/code-audit/) | Measured, rubric-based code audit (full repo or a branch diff): scores 11 axes, writes the convention's architecture and security reports, ends with a remediation plan. |
 | [git-smart-commit](../global/skills/git-smart-commit/) | Group working-tree changes into coherent Conventional Commits after validation. Not for push, rebase, merge or history rewriting. |
 | [jira-ticket-creation](../global/skills/jira-ticket-creation/) | Generate a Jira ticket (title + description) from a short subject; auto-detects the ticket type. |
 | [mem0](../global/skills/mem0/) | The user's central memory shared across agents: recall preferences and project facts, store or correct durable user-stated facts. |
@@ -17,15 +17,13 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [publish](../global/skills/publish/) | Weekly publishing coach: turn the week's commits into one drafted piece (French, then English, per channel) and log results. Never posts. |
 | [rethink](../global/skills/rethink/) | Explicit-only design critique: recover the real goal, question settled choices, brainstorm alternatives against a local LLM, then stop for the human. |
 | [terragrunt-dry](../global/skills/terragrunt-dry/) | Diagnose and design Terragrunt DRY infra (Azure / OpenTofu): include hierarchies, dependency wiring, `remote_state`, `generate`, `run --all` blast radius. |
-| [vibecoding-contribute](../global/skills/vibecoding-contribute/) | Pre-flight a pull request, issue or vulnerability report to a project you do not maintain; drafts the description, stops before sending. |
-| [vibecoding-init](../global/skills/vibecoding-init/) | Put a project under the Vibecoding Convention: declaration, disclosure, contribution policy, hooks, audit directory, then stop for the human to commit. |
-| [vibecoding-release](../global/skills/vibecoding-release/) | Run the convention's release check before a version: `vibecheck --strict`, decided audit reports, matching declaration, release note with a named approver. |
 
 ## External skills
 
 Third-party skills are never vendored. [`global/external-skills.txt`](../global/external-skills.txt)
 lists each one with its source (archify, impeccable, and copywriting, copy-editing, cro from
-marketingskills); they are installed from there.
+marketingskills, and the `vibecoding-*` skills and agents from the
+[Vibecoding Convention](https://github.com/ikarys/vibecoding-convention)); they are installed from there.
 
 ## Requirements
 
@@ -53,10 +51,6 @@ same way the skills do.
 | [code-reviewer](../global/agents/code-reviewer.md) | Read-only review of changes or a file set: findings and severity, no edits. |
 | [explore](../global/agents/explore.md) | Read-only broad search across the repo: locates code, returns paths and snippets. |
 | [frontend-architecture](../global/agents/frontend-architecture.md) | Reviews a web frontend's structure: component split, reuse, styling system, logic placement, duplication. |
-| [vibecoding-architecture](../global/agents/vibecoding-architecture.md) | Reviews architecture against declared principles and documents; takes root, scope, optional previous review. |
-| [vibecoding-audit](../global/agents/vibecoding-audit.md) | Audits a repository against the Vibecoding Convention after `vibecheck`; takes root, optional tag and JSON. |
-| [vibecoding-blind-test](../global/agents/vibecoding-blind-test.md) | Runs a blind usability test from documentation only; takes product, persona, task, steps, report path. |
-| [vibecoding-security](../global/agents/vibecoding-security.md) | Audits security claims, data exposure and tooling; takes root, optional commit range, run permission. |
 
 ## How skills are wired per agent
 
