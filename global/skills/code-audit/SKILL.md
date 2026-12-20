@@ -16,6 +16,11 @@ You fix nothing until the human says yes.
 - `diff [REF]`: only what changed since `REF` (default: the merge base with the integration branch).
   No report file; findings in the answer. Use it on a branch before merge.
 
+Read-only harness (a plan step, a read-only role, a mode that forbids writes): the audit still runs
+in full. Measuring and the gate do not write to the repository, so they are allowed. Put each
+report's full content in the answer instead of writing it, say so, and name the paths it belongs
+at. Never trade the audit for a remediation plan alone.
+
 ## 1. Frame (no question unless blocked)
 
 - Root: current repo. Detect backend dirs (`src/`, `crates/`, `server/`, `api/`...) and frontend dir
@@ -32,7 +37,9 @@ Run `python3 <skill-dir>/measure.py <root> [--since REF]`, with `--code-max` / `
 project's T8 thresholds when `VIBECODING.md` declares them. It writes `metrics.json` (largest and
 oversized files, catch-all names, jscpd duplication and top clones, lizard complexity when installed)
 under `/tmp/code-audit-<repo>/` and reports what it skipped. When `VIBECODING.md` declares a
-maintainability evidence file (T8), use its duplication figure instead of jscpd's.
+maintainability evidence file (T8), use its duplication figure instead of jscpd's. Always run it:
+it writes only under `/tmp`, never in the repository, and without jscpd or lizard it still reports
+oversized files and catch-all names.
 
 Also run the project's own gate (`just check`, `npm run lint`, `cargo clippy -- -D warnings`...) when it
 takes under ~5 minutes. Record pass or fail, not the log.
@@ -48,8 +55,10 @@ found, the path of `metrics.json`, and the path of `rubric.md` with the axes it 
 | Backend | `vibecoding-architecture` (findings returned, no file) | 1-6, 8, 9, 11 |
 | Frontend | `frontend-architecture` (findings returned, no file) | 3-6, 8, 10 |
 
-Launch the available agents in parallel, in one message. A missing agent, or a harness without
-subagents: run that pass yourself, in sequence, with the same rubric. In `full` mode the security
+Launch the available agents in parallel, in one message. A missing agent: use the harness's closest
+reviewer and hand it the same inputs (paths of `rubric.md` and `metrics.json`, its axes), or, with
+no such reviewer or no subagents, run that pass yourself, in sequence, with the same rubric. Never
+fold the Frontend pass into another one: axis 10 gets its own pass whenever a frontend is in scope. In `full` mode the security
 agent writes `<audit-dir>/<date>-security.md` itself; do not duplicate its findings elsewhere. Its
 `tool` and `model` fields are yours to fill from the session; it writes no `read_by`. In `diff` mode
 give it the commit range.
