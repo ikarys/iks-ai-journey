@@ -13,6 +13,7 @@ Code** and **pi.dev**, with **Cursor** designed to plug in without restructuring
 | [Commands](docs/commands.md) | Slash commands (`/feat`, `/fix`, `/learn`, ...), `just mine`, and how they're wired. |
 | [Rules](docs/rules.md) | The 6 path-scoped rules and the rules-vs-linters split. |
 | [Enforcement](docs/enforcement.md) | The hook scripts, the contract, per-agent adapters, pre-commit. |
+| [LLM playbook](docs/llm-playbook.md) | How I work with agents: task kinds, session hygiene, creative phases, request templates. |
 
 ## Principle
 
