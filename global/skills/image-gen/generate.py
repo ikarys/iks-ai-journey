@@ -6,7 +6,9 @@ generates, writes the PNG, then swaps the previous models back (even on failure)
 happens inside one tool call, it also works for an agent that runs on the local LLM it swaps out:
 that model is not answering while the tool runs, and is back before the agent's next model call.
 
-Usage: generate.py --launcher URL [--model ID] [--size WxH] PROMPT OUT.png
+Usage: generate.py --launcher URL [--model ID] [--size WxH] [--ref IMG]... PROMPT OUT.png
+
+--ref passes reference images to an image-editing model (stable-diffusion.cpp only).
 """
 import argparse
 import base64
@@ -40,11 +42,25 @@ def pick_image_model(models, wanted):
     return images[0]
 
 
+def request_for(api, prompt, size, refs):
+    """(url, body) of the generation call. References only exist on the sd.cpp WebUI-like API."""
+    if not refs:
+        return f"{api}/images/generations", {"prompt": prompt, "size": size, "response_format": "b64_json"}
+    width, height = map(int, size.split("x"))
+    images = []
+    for path in refs:
+        with open(path, "rb") as f:
+            images.append(base64.b64encode(f.read()).decode())
+    root = api.removesuffix("/v1")
+    return f"{root}/sdapi/v1/txt2img", {"prompt": prompt, "width": width, "height": height, "extra_images": images}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--launcher", required=True, help="Hominfer base URL")
     p.add_argument("--model", help="image model id (default: the launcher's only image model)")
     p.add_argument("--size", default="1024x1024")
+    p.add_argument("--ref", action="append", default=[], help="reference image (repeatable)")
     p.add_argument("prompt")
     p.add_argument("out")
     a = p.parse_args()
@@ -57,12 +73,12 @@ def main():
 
     m = models[image_id]
     api = f"http://127.0.0.1:{m['port']}{m.get('endpoint') or '/v1'}"
+    url, body = request_for(api, a.prompt, a.size, a.ref)  # reads the references before any swap
     try:
         swap(launcher, image_id)
-        res = call(f"{api}/images/generations",
-                   {"prompt": a.prompt, "size": a.size, "response_format": "b64_json"}, FIRST_IMAGE_TIMEOUT_S)
+        res = call(url, body, FIRST_IMAGE_TIMEOUT_S)
         with open(a.out, "wb") as f:
-            f.write(base64.b64decode(res["data"][0]["b64_json"]))
+            f.write(base64.b64decode(res["images"][0] if a.ref else res["data"][0]["b64_json"]))
         print(f"wrote {a.out}")
     finally:
         if previous:  # ponytail: one model back; a swap stops the others on the GPU anyway

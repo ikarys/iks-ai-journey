@@ -22,6 +22,8 @@ python3 <skill dir>/generate.py --launcher <launcher URL> "<prompt>" <out>.png
   happens inside the one tool call, so never split it into separate swap and generate commands.
 - Takes 1 to 3 minutes (two swaps and the first load of the weights): allow a 10-minute timeout.
 - `--size WxH` for another size (default 1024x1024).
+- To edit or stay faithful to an existing picture, pass it with `--ref <file>` (repeatable) and
+  `--model <image-editing model id>`; a text-to-image model ignores the reference.
 
 ## Then
 
