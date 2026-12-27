@@ -9,6 +9,7 @@ check:
     python3 scripts/test_mine_rules.py
     python3 scripts/test_install.py
     cd global/skills/code-audit && python3 test_measure.py
+    cd global/skills/z-image-turbo/scripts && python3 test_generate.py
 
 # Instructions repeated across agent transcripts, to triage with /learn (semantic if MINE_LLM_URL is set).
 mine *args:
