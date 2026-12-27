@@ -10,6 +10,8 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [adr](../global/skills/adr/) | Generate an Architecture Decision Record in MADR format — one decision, options, rationale. Tool-neutral. |
 | [agentsmd-generator](../global/skills/agentsmd-generator/) | Generate a production-grade `AGENTS.md` by reading the repo. Auto-detects `--dev` / `--iac` / `--gitops`. |
 | [code-audit](../global/skills/code-audit/) | Measured, rubric-based code audit (full repo or a branch diff): scores 11 axes, writes the convention's architecture and security reports, ends with a remediation plan. |
+| [flux2-klein](../global/skills/flux2-klein/) | Create and edit images with FLUX.2 klein 4B running locally: short prose prompts, sizes, fixes. |
+| [flux3-klein](../global/skills/flux3-klein/) | Create and edit images with FLUX.3 Klein on Hominfer: the agent writes the long caption the model needs; optional placement with boxes. |
 | [git-smart-commit](../global/skills/git-smart-commit/) | Group working-tree changes into coherent Conventional Commits after validation. Not for push, rebase, merge or history rewriting. |
 | [jira-ticket-creation](../global/skills/jira-ticket-creation/) | Generate a Jira ticket (title + description) from a short subject; auto-detects the ticket type. |
 | [mem0](../global/skills/mem0/) | The user's central memory shared across agents: recall preferences and project facts, store or correct durable user-stated facts. |
@@ -17,6 +19,7 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [publish](../global/skills/publish/) | Weekly publishing coach: turn the week's commits into one drafted piece (French, then English, per channel) and log results. Never posts. |
 | [rethink](../global/skills/rethink/) | Explicit-only design critique: recover the real goal, question settled choices, brainstorm alternatives against a local LLM, then stop for the human. |
 | [terragrunt-dry](../global/skills/terragrunt-dry/) | Diagnose and design Terragrunt DRY infra (Azure / OpenTofu): include hierarchies, dependency wiring, `remote_state`, `generate`, `run --all` blast radius. |
+| [z-image-turbo](../global/skills/z-image-turbo/) | Create images with a local Z-Image-Turbo through one script, with optional LoRAs. |
 
 ## External skills
 
@@ -34,6 +37,11 @@ marketingskills, and the `vibecoding-*` skills and agents from the
 - **Embeddings** (`rethink`, optional): an OpenAI-compatible `/v1/embeddings`
   endpoint, taken from `$SPARRING_EMBED_URL` with a localhost default. Used to
   merge near-duplicate ideas; off with a warning when unreachable.
+- **Klein MCP servers** (`flux2-klein`, `flux3-klein`): the `klein` and
+  `hominfer-klein` servers, not provided by this repository. Without the MCP tools, the
+  skills call the same servers from the shell, at the path in the local environment file.
+- **stable-diffusion.cpp and model files** (`z-image-turbo`): paths come from `$SD_CLI`
+  and `$ZIMAGE_DIR`; the skill lists the other variables.
 - **Vibecoding Convention** (`code-audit`, `vibecoding-*`):
   <https://github.com/ikarys/vibecoding-convention>. It provides the `vibecheck`
   checker, the `templates/` directory and the `vibecoding-*` audit agents these
