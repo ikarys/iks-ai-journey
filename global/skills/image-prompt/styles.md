@@ -28,6 +28,7 @@ curl -s http://127.0.0.1:9292/running | grep -oE -- '--lora-model-dir [^ ]+'
 curl -s http://127.0.0.1:9292/upstream/flux3_klein/sdapi/v1/loras
 ```
 
+The error "file model read denied" means that another model draws: take the LoRA out and draw again.
 A file that is not there: draw without it, then give the user its link, size and licence. Never download it unasked.
 
 ## Ink and orange

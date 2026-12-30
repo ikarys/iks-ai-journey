@@ -12,7 +12,7 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [code-audit](../global/skills/code-audit/) | Measured, rubric-based code audit (full repo or a branch diff): scores 11 axes, writes the convention's architecture and security reports, ends with a remediation plan. |
 | [flux2-klein](../global/skills/flux2-klein/) | Create and edit images with FLUX.2 klein 4B running locally: short prose prompts, sizes, fixes. |
 | [git-smart-commit](../global/skills/git-smart-commit/) | Group working-tree changes into coherent Conventional Commits after validation. Not for push, rebase, merge or history rewriting. |
-| [image-prompt](../global/skills/image-prompt/) | Advice to write the prompt of a picture in any style, or to change one, plus tested words and LoRAs (`styles.md`) and exact placement (`placement.md`) for FLUX.3 Klein. Text only, no script. |
+| [image-prompt](../global/skills/image-prompt/) | Advice to write the prompt of a picture in any style, or to change one, with people and poses for anime, manga and comics; which image model to take (`models.md`); tested words and LoRAs (`styles.md`) and exact placement (`placement.md`) for FLUX.3 Klein. Text only, no script. |
 | [jira-ticket-creation](../global/skills/jira-ticket-creation/) | Generate a Jira ticket (title + description) from a short subject; auto-detects the ticket type. |
 | [mem0](../global/skills/mem0/) | The user's central memory shared across agents: recall preferences and project facts, store or correct durable user-stated facts. |
 | [precommit-setup](../global/skills/precommit-setup/) | Scaffold a complete `.pre-commit-config.yaml` (gitleaks, hygiene, conventional + stack hooks). |
