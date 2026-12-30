@@ -23,6 +23,10 @@ python3 <skill dir>/generate.py --url <llama-swap URL> --model <image model id> 
 - To edit or stay faithful to an existing picture, pass it with `--ref <file>` (repeatable), with a model
   that can edit; a text-to-image model ignores the reference.
 
+- For a style, `--lora <full path>:<strength>` (repeatable). A LoRA works with one model only, and needs its
+  own words in the prompt: without them it changes almost nothing. The `image-prompt` skill lists the
+  tested ones, with their words, their strength and how to find their folder.
+
 ## Then
 
 - Save to the path the user gave, else `images/<short-slug>.png` in the working directory.
@@ -30,4 +34,5 @@ python3 <skill dir>/generate.py --url <llama-swap URL> --model <image model id> 
 
 ## Prompts
 
-Write the prompt in English, concrete: subject, setting, style, lighting, framing.
+Load the `image-prompt` skill first: it says how to write the prompt, and which model to take. Without it, write in
+English, concrete: subject, setting, style, lighting, framing.
