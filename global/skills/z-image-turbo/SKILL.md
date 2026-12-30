@@ -1,6 +1,6 @@
 ---
 name: z-image-turbo
-description: Load BEFORE writing the prompt whenever the user names Z-Image, z-image-turbo, zimage, "z turbo" or "Z", wants an image made with a LoRA (learned style, character, object), wants to list or try their LoRAs, or wants to generate locally while Hominfer is stopped, even if they only ask for the prompt. Holds the rules of a local Z-Image-Turbo, which cannot be guessed - generation script to run, long concrete English prompt, sizes and durations, LoRA use and weights. Image creation only. To retouch an existing image, or for an image without a given model or LoRA, use flux3-klein.
+description: Load BEFORE writing the prompt whenever the user names Z-Image, z-image-turbo, zimage, "z turbo" or "Z", or wants an image made with a LoRA for it (learned style, character, object), even if they only ask for the prompt. Holds the rules of a local Z-Image-Turbo, which cannot be guessed - generation script to run, long concrete English prompt, sizes and durations, LoRA use and weights. Image creation only. To retouch an existing image, or for an image without a given model or LoRA, use image-prompt.
 ---
 
 # Z-Image-Turbo, local
@@ -9,14 +9,14 @@ An image creation model (6 billion parameters, Tongyi-MAI), very good at realist
 
 Two limits to know before starting:
 
-- **Creation only.** It does not change an existing image. For a retouch, use `flux3-klein`.
+- **Creation only.** It does not change an existing image. For a retouch, use `image-prompt`.
 - **It receives the prompt as is.** Its authors recommend having an AI enrich the request first: that is your role.
 
 Observed: the raw request "a poster for a Christmas market with the text MARCHÉ DE NOËL" (sent in French) gave the right title, but a generic visual and three lines of invented, unreadable text. The same request described in detail gave the market, the stalls and the title alone.
 
 ## Workflow
 
-1. **Check that it is a creation.** Otherwise switch to `flux3-klein`.
+1. **Check that it is a creation.** Otherwise switch to `image-prompt`.
 2. **If a LoRA is requested**, run `--info` to see the available ones and their notes.
 3. **Pick the size** in the table.
 4. **Write the prompt in English** following "Writing the prompt".
