@@ -5,28 +5,30 @@ description: Write the prompt of a picture so that it shows what the user asked 
 
 # Write the prompt of a picture
 
-The image model draws the things it is told of. The name of a style or of a film changes little, and a first draft
-always falls back on the most common picture of it. So never draw from the first draft.
+You know the subject: write the prompt yourself and trust your eye. These are advice, not a form to fill.
 
-1. Write a draft in English, one paragraph: medium (realistic when the user names none), framing, subject, place, light.
-   Everything the user asked for is in it: place, hour, weather, people. A page of manga or of comics is one picture:
-   describe all its panels in the same draft.
-2. Have it read again by a fresh eye: run this command as it is, there is nothing to look up first. The request is in
-   the words of the user. The URL is the one of the local model server (with `/v1`), which your instructions give; never
-   look for it in a `.env` file:
+- **The user already wrote a full prompt**: use it as it is. Only take out what is said to you and not to the image
+  model ("use Klein", "search the web first").
+- **Otherwise**, one or two paragraphs in English: the medium, the view, the place, who is there and what they do, the
+  light. Realistic, a photograph or the still of a film, unless the user asks for a drawing. With FLUX.3 Klein, a
+  realistic picture takes the realistic LoRA: read `styles.md` first, it says how.
+- The image model draws the things it is told of. The name of a film or of a style changes little: describe what makes
+  that world recognisable, with its own buildings, objects and clothes.
+- People are caught in the middle of something. A trade shows in the clothes, the tools and the gesture.
+- What the user says wins. Someone alone stays alone. Add nothing that changes the scene.
+- Say what is there, never what is not. Put the text of a sign in double quotes, a few words at most.
+- A page of manga or of comics is one picture: say how many panels, and what each one shows.
+- "The same picture as a manga" (or any change from a photograph to a drawing): draw it again from the full text, with
+  the new medium first, and without the photograph as a source. Started from the photograph, the picture
+  stays a photograph with drawn parts. The details will differ: say so. Keep a picture as the source to change a part
+  of it.
+- A narrow or tall place wants a height larger than the width.
 
-   ```sh
-   python3 <skill dir>/refine.py --url <URL> "<request>" "<draft>"
-   ```
+Then draw, and look at the picture. When it is not what the user asked for, say so, correct the prompt and draw once
+more.
 
-   It takes 20 to 90 seconds: put no shorter time limit on it.
-   Without a local model server, do it yourself, with the rules of `ASK` in `refine.py`.
-   It takes care of everything, the style included: when the user asks for a style it knows, it adds the right words or
-   the right LoRA (a small file that teaches the image model one style).
-   Add `--no-lora` when the image model is not FLUX.3 Klein.
-3. Call `draw`, or the image tool you have, with the whole prompt it prints, from the first word to the last character. The
-   block `<sd_cpp_extra_args>...</sd_cpp_extra_args>` in its middle is part of it: it turns the LoRA on, and without it
-   the style is lost. For a narrow or tall place, give a height larger than the width.
-4. Look at the picture. When something the user asked for is missing, correct the prompt and draw once more.
-5. When it printed a paragraph `FOR THE USER`, leave that out of the prompt. After the picture, tell the user which LoRA
-   could help, and copy its link (`https://...`), its size and its licence. Never download it yourself unless asked.
+## Styles
+
+`styles.md`, next to this file, has tested words and LoRAs (small files that teach the image model one style) for
+FLUX.3 Klein. Read it for every realistic picture, and when the user asks for one of these: Franco-Belgian comics,
+impressionist painting, 1990s anime, dark fairy tale anime, 1990s flash photograph, ink and orange.

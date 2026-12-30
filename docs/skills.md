@@ -11,7 +11,7 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [agentsmd-generator](../global/skills/agentsmd-generator/) | Generate a production-grade `AGENTS.md` by reading the repo. Auto-detects `--dev` / `--iac` / `--gitops`. |
 | [code-audit](../global/skills/code-audit/) | Measured, rubric-based code audit (full repo or a branch diff): scores 11 axes, writes the convention's architecture and security reports, ends with a remediation plan. |
 | [git-smart-commit](../global/skills/git-smart-commit/) | Group working-tree changes into coherent Conventional Commits after validation. Not for push, rebase, merge or history rewriting. |
-| [image-prompt](../global/skills/image-prompt/) | Write the prompt of a picture, then have a local model reread the draft apart, so that it shows what was asked for, in any style. Knows a few named styles (`styles.json`): ready-made words, or a LoRA for FLUX.3 Klein that it adds or proposes. |
+| [image-prompt](../global/skills/image-prompt/) | Advice to write the prompt of a picture, in any style, plus tested words and LoRAs for FLUX.3 Klein (`styles.md`). Text only, no script. |
 | [jira-ticket-creation](../global/skills/jira-ticket-creation/) | Generate a Jira ticket (title + description) from a short subject; auto-detects the ticket type. |
 | [mem0](../global/skills/mem0/) | The user's central memory shared across agents: recall preferences and project facts, store or correct durable user-stated facts. |
 | [precommit-setup](../global/skills/precommit-setup/) | Scaffold a complete `.pre-commit-config.yaml` (gitleaks, hygiene, conventional + stack hooks). |
