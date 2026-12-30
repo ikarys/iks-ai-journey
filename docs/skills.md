@@ -19,7 +19,6 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [publish](../global/skills/publish/) | Weekly publishing coach: turn the week's commits into one drafted piece (French, then English, per channel) and log results. Never posts. |
 | [rethink](../global/skills/rethink/) | Explicit-only design critique: recover the real goal, question settled choices, brainstorm alternatives against a local LLM, then stop for the human. |
 | [terragrunt-dry](../global/skills/terragrunt-dry/) | Diagnose and design Terragrunt DRY infra (Azure / OpenTofu): include hierarchies, dependency wiring, `remote_state`, `generate`, `run --all` blast radius. |
-| [z-image-turbo](../global/skills/z-image-turbo/) | Create images with a local Z-Image-Turbo through one script, with optional LoRAs. |
 
 ## External skills
 
@@ -40,8 +39,6 @@ marketingskills, and the `vibecoding-*` skills and agents from the
 - **Klein MCP server** (`flux2-klein`): the `klein` server, not provided by this
   repository. Without the MCP tools, the skill calls the same server from the shell, at the
   path in the local environment file.
-- **stable-diffusion.cpp and model files** (`z-image-turbo`): paths come from `$SD_CLI`
-  and `$ZIMAGE_DIR`; the skill lists the other variables.
 - **Vibecoding Convention** (`code-audit`, `vibecoding-*`):
   <https://github.com/ikarys/vibecoding-convention>. It provides the `vibecheck`
   checker, the `templates/` directory and the `vibecoding-*` audit agents these
