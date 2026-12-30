@@ -31,9 +31,9 @@ Explicit invocation only (`/rethink`, or a literal request to "rethink" or "chal
 
 ## Local LLM
 
-`ask_local.py [--effort xhigh|high|medium|low] PROMPT_FILE OUT_FILE`. Endpoint: `$LOCAL_LLM_URL`, else `127.0.0.1:8000`, else the Windows host seen from WSL. Exit 2 if no endpoint answers (the skill then continues alone), 3 if the model returns no content (the skill retries once at `--effort medium`).
+`ask_local.py [--effort xhigh|high|medium|low] PROMPT_FILE OUT_FILE`. Endpoint: `$LOCAL_LLM_URL`, else llama-swap on `127.0.0.1:9292`, else the Windows host seen from WSL. Model: `$LOCAL_LLM_MODEL`, else `glimmer_basalt`. Exit 2 if no endpoint answers (the skill then continues alone), 3 if the model returns no content (the skill retries once at `--effort medium`).
 
-Embeddings for the duplicate check: OpenAI-compatible `/v1/embeddings`, `$SPARRING_EMBED_URL`, else `127.0.0.1:8002` (harrier-oss-v1-270m served by llama.cpp). If it is down, the check is off with a warning.
+Embeddings for the duplicate check: OpenAI-compatible `/v1/embeddings`, `$SPARRING_EMBED_URL`, else `127.0.0.1:9292`; model `$SPARRING_EMBED_MODEL`, else `harrier_oss_v1_270m_q8_0` (the duplicate threshold is calibrated for it). If it is down, the check is off with a warning.
 
 ## How it was checked
 

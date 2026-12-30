@@ -6,8 +6,9 @@ import os
 import re
 import urllib.request
 
-# Embeddings come from an OpenAI-compatible /v1/embeddings server (llama.cpp serving harrier-oss-v1-270m).
-EMBED_URL = os.environ.get("SPARRING_EMBED_URL", "http://127.0.0.1:8002").rstrip("/")
+# Embeddings come from an OpenAI-compatible /v1/embeddings server (llama-swap, model harrier-oss-v1-270m).
+EMBED_URL = os.environ.get("SPARRING_EMBED_URL", "http://127.0.0.1:9292").rstrip("/")
+EMBED_MODEL = os.environ.get("SPARRING_EMBED_MODEL") or "harrier_oss_v1_270m_q8_0"
 # harrier separates duplicates from related ideas far better with an instruction prefix
 # (calibration, 12 hand-labelled pairs: duplicates 0.81-0.93, related 0.74-0.83 -> threshold 0.86).
 EMBED_PREFIX = "Instruct: Retrieve semantically similar text\nQuery: "
@@ -41,7 +42,7 @@ def embed(texts: list[str]) -> list[list[float]]:
         return []
     req = urllib.request.Request(
         f"{EMBED_URL}/v1/embeddings",
-        json.dumps({"input": [EMBED_PREFIX + t for t in texts]}).encode(),
+        json.dumps({"model": EMBED_MODEL, "input": [EMBED_PREFIX + t for t in texts]}).encode(),
         {"Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=60) as r:

@@ -3,7 +3,8 @@
 
 Usage: ask_local.py [--effort xhigh|high|medium|low] PROMPT_FILE OUT_FILE
        (PROMPT_FILE "-" reads stdin; default effort xhigh)
-Endpoint: $LOCAL_LLM_URL, else 127.0.0.1:8000, else the Windows host seen from WSL.
+Endpoint: $LOCAL_LLM_URL, else llama-swap on 127.0.0.1:9292, else the Windows host seen from WSL.
+Model: $LOCAL_LLM_MODEL, else glimmer_basalt.
 Exit 2 if no endpoint answers, 3 if the model returns no content.
 """
 import argparse
@@ -14,15 +15,18 @@ import subprocess
 import sys
 import urllib.request
 
+# The server lists every model it can start, image ones included: name the one to use.
+MODEL = os.environ.get("LOCAL_LLM_MODEL") or "glimmer_basalt"
+
 
 def candidates():
     if os.environ.get("LOCAL_LLM_URL"):
         yield os.environ["LOCAL_LLM_URL"].rstrip("/")
-    yield "http://127.0.0.1:8000"
+    yield "http://127.0.0.1:9292"
     try:
         routes = subprocess.run(["ip", "route"], capture_output=True, text=True).stdout
         for ip in re.findall(r"^default via (\S+)", routes, re.M):
-            yield f"http://{ip}:8000"
+            yield f"http://{ip}:9292"
     except OSError:
         pass
 
@@ -43,7 +47,7 @@ def main():
     prompt = sys.stdin.read() if a.prompt_file == "-" else open(a.prompt_file, encoding="utf-8").read()
     for base in candidates():
         try:
-            model = get_json(f"{base}/v1/models")["data"][0]["id"]
+            get_json(f"{base}/v1/models")
             break
         except Exception:
             continue
@@ -51,7 +55,7 @@ def main():
         print("local LLM unreachable (set LOCAL_LLM_URL)", file=sys.stderr)
         sys.exit(2)
     reply = get_json(f"{base}/v1/chat/completions", {
-        "model": model,
+        "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "max_tokens": 32000,
         "reasoning_effort": a.effort,
@@ -62,7 +66,7 @@ def main():
         sys.exit(3)
     with open(a.out_file, "w", encoding="utf-8") as f:
         f.write(content + "\n")
-    print(f"{model} @ {base} ({a.effort}): {len(content)} chars -> {a.out_file}")
+    print(f"{MODEL} @ {base} ({a.effort}): {len(content)} chars -> {a.out_file}")
 
 
 if __name__ == "__main__":

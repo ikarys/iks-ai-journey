@@ -113,7 +113,8 @@ mechanism because the context only listed caps: a check killed each one, but eve
 run. Under ~400 words. The two angles are stances chosen to pull apart (what each persona
 optimises and refuses), not job titles: a hierarchy makes the weaker seat defer instead of attack.
 Never write a key in the board; B without `url` is the local LLM (`$LOCAL_LLM_URL`, else
-`127.0.0.1:8000`). Embeddings: `$SPARRING_EMBED_URL`, else `127.0.0.1:8002`; if down, the
+`127.0.0.1:9292`; model `$LOCAL_LLM_MODEL`, else `glimmer_basalt`). Embeddings:
+`$SPARRING_EMBED_URL`, else `127.0.0.1:9292`; if down, the
 duplicate check is off with a warning.
 
 **Run.** Print a banner in the user's language before each launch, e.g.
