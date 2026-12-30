@@ -24,6 +24,9 @@ MAX_ATTACK_WORDS = 70
 
 DEFAULT_SIM = 0.86
 
+# The server lists every model it can start, image ones included: name the one to use.
+LOCAL_MODEL = os.environ.get("LOCAL_LLM_MODEL") or "glimmer_basalt"
+
 _endpoint: str | None = None
 _warned: set[str] = set()
 
@@ -33,11 +36,11 @@ class LLMUnreachable(Exception):
 def candidates():
     if os.environ.get("LOCAL_LLM_URL"):
         yield os.environ["LOCAL_LLM_URL"].rstrip("/")
-    yield "http://127.0.0.1:8000"
+    yield "http://127.0.0.1:9292"
     try:
         routes = subprocess.run(["ip", "route"], capture_output=True, text=True).stdout
         for ip in re.findall(r"^default via (\S+)", routes, re.M):
-            yield f"http://{ip}:8000"
+            yield f"http://{ip}:9292"
     except OSError:
         pass
 
@@ -91,14 +94,8 @@ def call_llm(prompt: str, effort: str, persona_cfg: dict | None = None) -> str:
             if _endpoint is None:
                 raise LLMUnreachable("no LLM endpoint")
 
-        try:
-            models = get_json(_endpoint + "/v1/models", timeout=5)
-            model = models["data"][0]["id"]
-        except Exception:
-            model = ""
-
         body = {
-            "model": model,
+            "model": LOCAL_MODEL,
             "messages": [{"role": "user", "content": prompt}],
             "max_tokens": 32000,
             "reasoning_effort": effort,

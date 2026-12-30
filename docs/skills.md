@@ -13,6 +13,7 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [flux2-klein](../global/skills/flux2-klein/) | Create and edit images with FLUX.2 klein 4B running locally: short prose prompts, sizes, fixes. |
 | [flux3-klein](../global/skills/flux3-klein/) | Create and edit images with FLUX.3 Klein on Hominfer: the agent writes the long caption the model needs; optional placement with boxes. |
 | [git-smart-commit](../global/skills/git-smart-commit/) | Group working-tree changes into coherent Conventional Commits after validation. Not for push, rebase, merge or history rewriting. |
+| [image-prompt](../global/skills/image-prompt/) | Advice to write the prompt of a picture, in any style, plus tested words and LoRAs for FLUX.3 Klein (`styles.md`). Text only, no script. |
 | [jira-ticket-creation](../global/skills/jira-ticket-creation/) | Generate a Jira ticket (title + description) from a short subject; auto-detects the ticket type. |
 | [mem0](../global/skills/mem0/) | The user's central memory shared across agents: recall preferences and project facts, store or correct durable user-stated facts. |
 | [precommit-setup](../global/skills/precommit-setup/) | Scaffold a complete `.pre-commit-config.yaml` (gitleaks, hygiene, conventional + stack hooks). |
