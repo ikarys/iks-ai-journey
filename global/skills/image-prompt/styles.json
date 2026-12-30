@@ -21,7 +21,7 @@
   },
   {
     "file": "gits95.safetensors",
-    "style": "Japanese anime of the 1990s, drawn on cels, dark and technical",
+    "style": "Japanese anime of the 1990s, drawn on cels; only when the user names the 1990s, or a film or series of that time",
     "trigger": "gits95",
     "strength": 1.0,
     "tested": true,
@@ -31,7 +31,7 @@
   },
   {
     "file": "dark-ghibli.safetensors",
-    "style": "hand-painted fairy tale anime, in the manner of Studio Ghibli, with deep shadows",
+    "style": "dark or gloomy fairy tale anime, hand-painted; not for a plain request in the style of Studio Ghibli, which is sunnier",
     "trigger": "Studio Ghibli Dark Fairytale",
     "strength": 1.0,
     "tested": true,
@@ -50,11 +50,20 @@
     "licence": "non-commercial"
   },
   {
-    "style": "ink and orange (encre et orange), graphic version: black, burnt orange and off-white, like a screen print; the one to take when the user names no version",
+    "style": "ink and orange (encre et orange), graphic version: black, burnt orange and off-white, like a screen print; only when the user writes the words ink and orange (encre et orange), and names no version; a poster or a logo in black and orange gets 0",
     "recipe": "Gritty graphic-novel ink illustration in three flat colours only: solid black, burnt orange and dirty off-white. More than half of the picture is pure solid black. Shapes are carved out of the black by hard-edged light, with no outline on the shadow side, no gradient and no grey modelling; edges are rough dry-brush strokes, short nervous hatching, ink splatter and white specks, like a worn screen print."
   },
   {
     "style": "ink and orange (encre et orange), misty version (brumeuse): the same three colours with smoke, amber light and realistic shapes",
     "recipe": "Dark graphic-novel ink frame that looks like a film shot posterised into ink: realistic proportions and realistic side lighting, cut into jagged patches of solid black, amber orange and dirty bone white. Most of the picture is lost in solid black. Forms have no outline: they appear only where a hard light hits them, as broken, torn, irregular patches with ragged dry-brush edges, scratches and cross-hatching. Behind them, a dim haze of smoky olive brown fades into black, with floating dust specks, ink splatter and dirty worn texture. The amber goes from bright orange near the light to dark rust, then black."
+  },
+  {
+    "file": "rebelreal.safetensors",
+    "style": "realistic: a photograph or the still of a film. Also the answer when the user describes a scene and names no medium; a logo, an icon or a poster gets 0",
+    "strength": 0.6,
+    "tested": true,
+    "link": "https://civitai.com/models/2181922?modelVersionId=3522065",
+    "size": "157 MB",
+    "licence": "free, no credit needed"
   }
 ]

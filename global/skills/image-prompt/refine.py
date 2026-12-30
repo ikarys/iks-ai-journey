@@ -66,8 +66,8 @@ PICK = """A user asked for this picture:
 Styles:
 {styles}
 
-Which of these styles did the user ask for, by its name or by an unmistakable description? A picture that would only \
-look good in that style does not count: most requests ask for none of them. Answer with the number only, 0 for none."""
+Which of these styles fits the request? A drawn or painted style fits only when the user asks for it, by its name or \
+by an unmistakable description: a drawing of another style gets 0. Answer with the number only, 0 for none."""
 
 RECIPE = """
 
@@ -132,7 +132,8 @@ def with_lora(prompt, lora, installed, folder):
         use = {"lora": [{"path": f"{folder}/{lora['file']}", "multiplier": lora["strength"]}]}
         block = f"<sd_cpp_extra_args>{json.dumps(use)}</sd_cpp_extra_args>"
         first, _, rest = prompt.partition(". ")
-        return f"{first.rstrip('.')}. {block} In the {lora['trigger']} style. {rest}".strip()
+        trigger = f"In the {lora['trigger']} style. " if "trigger" in lora else ""
+        return f"{first.rstrip('.')}. {block} {trigger}{rest}".strip()
     tested = "" if lora["tested"] else ", not tested yet"
     return (
         f"{prompt}\n\nFOR THE USER, not for the image model: a LoRA could bring this style closer{tested}: "

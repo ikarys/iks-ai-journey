@@ -47,6 +47,8 @@ style = f"In the {STYLES[0]['trigger']} style."
 use = {"lora": [{"path": f"/l/{name}", "multiplier": STYLES[0]["strength"]}]}
 assert split("A fox. It runs.") == ("A fox. ", use, f" {style} It runs.")
 assert split("A fox.") == ("A fox. ", use, f" {style}")
+bare = {key: value for key, value in STYLES[0].items() if key != "trigger"}
+assert with_lora("A fox. It runs.", bare, [name], "/l").endswith("</sd_cpp_extra_args> It runs.")
 proposal = with_lora("a fox", STYLES[0], [], "/l")
 assert proposal.startswith("a fox\n\nFOR THE USER") and STYLES[0]["link"] in proposal and "<sd_cpp" not in proposal
 
