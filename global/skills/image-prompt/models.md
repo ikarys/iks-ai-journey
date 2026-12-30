@@ -16,9 +16,7 @@ Fennec uses the one of its settings), draw with what is there; if the bodies com
 model to choose in the settings.
 
 Every model except `flux3_klein` takes the graphics card for itself: the language model comes back by itself on its next
-request, a little later. Only `flux3_klein` and `qwen_edit` can start from an existing picture.
-Take `flux3_klein`: on the same three changes (a hand to remove, clothes and an object to replace, a tall picture made
-wide) it did as well or better, in 10 s against 100 s. `qwen_edit` is a second try when Klein fails.
+request, a little later. Only `flux3_klein` can start from an existing picture.
 
 `anima` reads tags as well as sentences. Open with `masterpiece, best quality, safe`, then how many people
 (`1girl, solo`), then a few lowercase tags for the pose and the medium, then the description in sentences. It makes no
