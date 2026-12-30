@@ -1,13 +1,13 @@
 ---
 name: flux2-klein
-description: Generate and edit images with FLUX.2 [klein] 4B running locally (MCP server "klein", stable-diffusion.cpp). Use whenever the user mentions FLUX.2, flux2, klein 4B, local klein or klein v2, or asks to create, retouch or combine images on this machine, offline or when the Hominfer launcher is unavailable, even without naming the model. Explains how to write the prompt, pick size and seed, and fix a failed result. For FLUX.3 Klein on Hominfer use flux3-klein, whose prompt rules differ.
+description: Generate and edit images with FLUX.2 [klein] 4B running locally (MCP server "klein", stable-diffusion.cpp). Use whenever the user mentions FLUX.2, flux2, klein 4B, local klein or klein v2, or asks to create, retouch or combine images on this machine, when FLUX.3 Klein is unavailable. Explains how to write the prompt, pick size and seed, and fix a failed result. For FLUX.3 Klein use image-prompt, whose prompt rules differ.
 ---
 
 # FLUX.2 [klein] 4B, local
 
 A fast distilled model. **It receives the prompt as is**: nothing enriches it first. Quality depends on what you write, not on the settings.
 
-If the user does not give a version: take `flux3-klein` when a Klein model is `ready` on Hominfer, otherwise this skill. Say which one you use.
+If the user does not give a version: take `image-prompt` when FLUX.3 Klein is available, otherwise this skill. Say which one you use.
 
 ## Calling the model
 
@@ -91,7 +91,7 @@ Open the image and compare it with the request before calling it a success: subj
 | Broken anatomy | Another seed, simpler pose, subject larger in the frame |
 | Out of memory, timeout | Reduce the size (768, then 512) |
 
-Change one thing at a time, with the same seed. After 3 attempts without progress, show the best one, say what blocks and offer `flux3-klein`.
+Change one thing at a time, with the same seed. After 3 attempts without progress, show the best one, say what blocks and offer FLUX.3 Klein (`image-prompt`).
 
 In your answer, give the file path, the seed and the prompt used, so the image can be made again.
 

@@ -1,6 +1,6 @@
 # Placement with boxes (FLUX.3 Klein)
 
-Format documented by BFL and checked on Hominfer for creation: with the example below, the bottle, the stone and the text landed exactly in their boxes, and moving a box moved the object. Editing with boxes has not been tried: if the result is bad, go back to a prose instruction.
+Format documented by BFL and checked on this model for creation: with the example below, the bottle, the stone and the text landed exactly in their boxes, and moving a box moved the object. Editing with boxes has not been tried: if the result is bad, go back to a prose instruction.
 
 ## Common rules
 

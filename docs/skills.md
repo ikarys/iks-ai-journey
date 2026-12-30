@@ -11,9 +11,8 @@ frontmatter `description` is the source of truth — the table below only indexe
 | [agentsmd-generator](../global/skills/agentsmd-generator/) | Generate a production-grade `AGENTS.md` by reading the repo. Auto-detects `--dev` / `--iac` / `--gitops`. |
 | [code-audit](../global/skills/code-audit/) | Measured, rubric-based code audit (full repo or a branch diff): scores 11 axes, writes the convention's architecture and security reports, ends with a remediation plan. |
 | [flux2-klein](../global/skills/flux2-klein/) | Create and edit images with FLUX.2 klein 4B running locally: short prose prompts, sizes, fixes. |
-| [flux3-klein](../global/skills/flux3-klein/) | Create and edit images with FLUX.3 Klein on Hominfer: the agent writes the long caption the model needs; optional placement with boxes. |
 | [git-smart-commit](../global/skills/git-smart-commit/) | Group working-tree changes into coherent Conventional Commits after validation. Not for push, rebase, merge or history rewriting. |
-| [image-prompt](../global/skills/image-prompt/) | Advice to write the prompt of a picture, in any style, plus tested words and LoRAs for FLUX.3 Klein (`styles.md`). Text only, no script. |
+| [image-prompt](../global/skills/image-prompt/) | Advice to write the prompt of a picture in any style, or to change one, plus tested words and LoRAs (`styles.md`) and exact placement (`placement.md`) for FLUX.3 Klein. Text only, no script. |
 | [jira-ticket-creation](../global/skills/jira-ticket-creation/) | Generate a Jira ticket (title + description) from a short subject; auto-detects the ticket type. |
 | [mem0](../global/skills/mem0/) | The user's central memory shared across agents: recall preferences and project facts, store or correct durable user-stated facts. |
 | [precommit-setup](../global/skills/precommit-setup/) | Scaffold a complete `.pre-commit-config.yaml` (gitleaks, hygiene, conventional + stack hooks). |
@@ -38,9 +37,9 @@ marketingskills, and the `vibecoding-*` skills and agents from the
 - **Embeddings** (`rethink`, optional): an OpenAI-compatible `/v1/embeddings`
   endpoint, taken from `$SPARRING_EMBED_URL` with a localhost default. Used to
   merge near-duplicate ideas; off with a warning when unreachable.
-- **Klein MCP servers** (`flux2-klein`, `flux3-klein`): the `klein` and
-  `hominfer-klein` servers, not provided by this repository. Without the MCP tools, the
-  skills call the same servers from the shell, at the path in the local environment file.
+- **Klein MCP server** (`flux2-klein`): the `klein` server, not provided by this
+  repository. Without the MCP tools, the skill calls the same server from the shell, at the
+  path in the local environment file.
 - **stable-diffusion.cpp and model files** (`z-image-turbo`): paths come from `$SD_CLI`
   and `$ZIMAGE_DIR`; the skill lists the other variables.
 - **Vibecoding Convention** (`code-audit`, `vibecoding-*`):
