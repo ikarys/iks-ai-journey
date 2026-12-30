@@ -19,7 +19,11 @@ always falls back on the most common picture of it. So never draw from the first
    ```
 
    Without a local model server, do it yourself, with the rules of `ASK` in `refine.py`.
-3. Call `draw`, or the image tool you have, with what it prints, as it is. For a narrow or tall place, give a height larger than the width.
+   It takes care of everything, the choice of a LoRA included (a small file that teaches the image model one style).
+   Add `--no-lora` when the image model is not FLUX.3 Klein.
+3. Call `draw`, or the image tool you have, with the whole prompt it prints, from the first word to the last character. The
+   block `<sd_cpp_extra_args>...</sd_cpp_extra_args>` in its middle is part of it: it turns the LoRA on, and without it
+   the style is lost. For a narrow or tall place, give a height larger than the width.
 4. Look at the picture. When something the user asked for is missing, correct the prompt and draw once more.
-
-To change a picture that exists, skip all this: give it in `from` and say only what changes.
+5. When it printed a paragraph `FOR THE USER`, leave that out of the prompt. After the picture, tell the user which LoRA
+   could help, and copy its link (`https://...`), its size and its licence. Never download it yourself unless asked.
