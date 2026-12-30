@@ -19,7 +19,8 @@ always falls back on the most common picture of it. So never draw from the first
    ```
 
    Without a local model server, do it yourself, with the rules of `ASK` in `refine.py`.
-   It takes care of everything, the choice of a LoRA included (a small file that teaches the image model one style).
+   It takes care of everything, the style included: when the user asks for a style it knows, it adds the right words or
+   the right LoRA (a small file that teaches the image model one style).
    Add `--no-lora` when the image model is not FLUX.3 Klein.
 3. Call `draw`, or the image tool you have, with the whole prompt it prints, from the first word to the last character. The
    block `<sd_cpp_extra_args>...</sd_cpp_extra_args>` in its middle is part of it: it turns the LoRA on, and without it

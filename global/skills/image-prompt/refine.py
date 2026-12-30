@@ -2,9 +2,9 @@
 """Reads the draft of an image prompt with a fresh eye, and prints a better one.
 
 A model does not correct a draft it has just written: the same model, asked apart and shown only the draft, does.
-When a style LoRA of loras.json fits the request, it is added to the prompt, or proposed when it is not installed.
-To add one: put its file in the folder of the image server and describe it in loras.json, with "tested" at true once the
-same prompt with the same seed is clearly better with it.
+When the user asks for a style of styles.json, it is used: a recipe (words that open the prompt), or a LoRA, which is
+When the user asks for a style of styles.json, it is used: a recipe (words that open the prompt) or a LoRA, which is
+it in styles.json, with "tested" at true once the same prompt with the same seed is clearly better with it.
 Usage: refine.py --url URL [--model ID] [--no-lora] "<request of the user>" "<draft>"
 """
 
@@ -69,8 +69,15 @@ Styles:
 Which of these styles did the user ask for, by its name or by an unmistakable description? A picture that would only \
 look good in that style does not count: most requests ask for none of them. Answer with the number only, 0 for none."""
 
-IMAGE_MODEL = "flux3_klein"  # the LoRAs of loras.json are made for this one only
-LORAS = json.loads(Path(__file__).with_name("loras.json").read_text(encoding="utf-8"))
+RECIPE = """
+
+The user wants the style below, and it wins over the rules that follow. It is already written at the start of the \
+prompt: do not write a medium, start at the framing. Give things no other colour than those of the style, and say for \
+each one which part the light catches and which part is lost. Name six things at most, people included. 80 to 150 words.
+Style: {recipe}"""
+
+IMAGE_MODEL = "flux3_klein"  # the LoRAs of styles.json are made for this one only
+STYLES = json.loads(Path(__file__).with_name("styles.json").read_text(encoding="utf-8"))
 
 
 def call(url, body=None):
@@ -103,9 +110,9 @@ def chat(url, model, ask):
 
 
 def picked(answer):
-    """The LoRA whose number the model gave, or None."""
+    """The style whose number the model gave, or None."""
     number = answer.strip(" .")
-    return LORAS[int(number) - 1] if number.isdecimal() and 1 <= int(number) <= len(LORAS) else None
+    return STYLES[int(number) - 1] if number.isdecimal() and 1 <= int(number) <= len(STYLES) else None
 
 
 def lora_folder(running):
@@ -145,22 +152,23 @@ def main():
     args.url = args.url.rstrip("/")
     try:
         model = args.model or loaded(call(f"{args.url}/models")["data"])
-        better = chat(args.url, model, ASK.format(request=args.request, draft=args.draft))
+        styles = "\n".join(f"{number}. {style['style']}" for number, style in enumerate(STYLES, 1))
+        style = picked(chat(args.url, model, PICK.format(request=args.request, styles=styles))) or {}
+        recipe = RECIPE.format(**style) if "recipe" in style else ""
+        better = chat(args.url, model, ASK.format(request=args.request + recipe, draft=args.draft))
         if not better:
             raise ValueError("the model gave an empty answer")
+        better = f"{style.get('recipe', '')} {better}".strip()
     except (OSError, ValueError, KeyError, IndexError) as error:
         sys.exit(f"The draft was not read again ({error}). Do it yourself, with the rules of ASK in this file.")
-    if not args.no_lora:
+    if "file" in style and not args.no_lora:
         try:
-            styles = "\n".join(f"{number}. {lora['style']}" for number, lora in enumerate(LORAS, 1))
-            lora = picked(chat(args.url, model, PICK.format(request=args.request, styles=styles)))
-            if lora:
-                server = args.url.removesuffix("/v1")
-                # This question also starts the image model, so that it is among the running ones.
-                installed = [one["path"] for one in call(f"{server}/upstream/{IMAGE_MODEL}/sdapi/v1/loras")]
-                better = with_lora(better, lora, installed, lora_folder(call(f"{server}/running")["running"]))
+            server = args.url.removesuffix("/v1")
+            # This question also starts the image model, so that it is among the running ones.
+            installed = [one["path"] for one in call(f"{server}/upstream/{IMAGE_MODEL}/sdapi/v1/loras")]
+            better = with_lora(better, style, installed, lora_folder(call(f"{server}/running")["running"]))
         except (OSError, ValueError, KeyError, IndexError) as error:
-            print(f"No LoRA was looked for ({error}): the prompt is good without.", file=sys.stderr)
+            print(f"The LoRA of this style was not added ({error}): the prompt is good without.", file=sys.stderr)
     print(better)
 
 

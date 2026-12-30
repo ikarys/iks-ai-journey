@@ -1,0 +1,60 @@
+[
+  {
+    "file": "clear-line.safetensors",
+    "style": "Franco-Belgian comics (bande dessinée), clear line (ligne claire), flat colours; not American superheroes",
+    "trigger": "tintin_comic",
+    "strength": 0.85,
+    "tested": true,
+    "link": "https://huggingface.co/SketchyAI/tintin-flux3-klein-LoRA",
+    "size": "321 MB",
+    "licence": "FLUX Kommunity"
+  },
+  {
+    "file": "monet.safetensors",
+    "style": "impressionist oil painting, soft broken brushstrokes, in the manner of Monet",
+    "trigger": "mnt_oil",
+    "strength": 1.0,
+    "tested": true,
+    "link": "https://huggingface.co/pjecuacion/flux3-klein-mnt-oil-monet-lora",
+    "size": "80 MB",
+    "licence": "FLUX Kommunity"
+  },
+  {
+    "file": "gits95.safetensors",
+    "style": "Japanese anime of the 1990s, drawn on cels, dark and technical",
+    "trigger": "gits95",
+    "strength": 1.0,
+    "tested": true,
+    "link": "https://civitai.com/models/3034851?modelVersionId=3448290",
+    "size": "157 MB",
+    "licence": "see the page"
+  },
+  {
+    "file": "dark-ghibli.safetensors",
+    "style": "hand-painted fairy tale anime, in the manner of Studio Ghibli, with deep shadows",
+    "trigger": "Studio Ghibli Dark Fairytale",
+    "strength": 1.0,
+    "tested": true,
+    "link": "https://civitai.com/models/1349631?modelVersionId=3424366",
+    "size": "157 MB",
+    "licence": "see the page"
+  },
+  {
+    "file": "retro-film.safetensors",
+    "style": "snapshot of the 1990s taken on film with a flash",
+    "trigger": "retrofilm",
+    "strength": 1.0,
+    "tested": true,
+    "link": "https://civitai.com/models/3083822?modelVersionId=3517358",
+    "size": "157 MB",
+    "licence": "non-commercial"
+  },
+  {
+    "style": "ink and orange (encre et orange), graphic version: black, burnt orange and off-white, like a screen print; the one to take when the user names no version",
+    "recipe": "Gritty graphic-novel ink illustration in three flat colours only: solid black, burnt orange and dirty off-white. More than half of the picture is pure solid black. Shapes are carved out of the black by hard-edged light, with no outline on the shadow side, no gradient and no grey modelling; edges are rough dry-brush strokes, short nervous hatching, ink splatter and white specks, like a worn screen print."
+  },
+  {
+    "style": "ink and orange (encre et orange), misty version (brumeuse): the same three colours with smoke, amber light and realistic shapes",
+    "recipe": "Dark graphic-novel ink frame that looks like a film shot posterised into ink: realistic proportions and realistic side lighting, cut into jagged patches of solid black, amber orange and dirty bone white. Most of the picture is lost in solid black. Forms have no outline: they appear only where a hard light hits them, as broken, torn, irregular patches with ragged dry-brush edges, scratches and cross-hatching. Behind them, a dim haze of smoky olive brown fades into black, with floating dust specks, ink splatter and dirty worn texture. The amber goes from bright orange near the light to dark rust, then black."
+  }
+]

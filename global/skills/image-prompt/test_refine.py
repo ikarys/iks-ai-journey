@@ -2,7 +2,7 @@
 """Self-check for refine.py: python3 test_refine.py"""
 import json
 
-from refine import ASK, IMAGE_MODEL, LORAS, PICK, loaded, lora_folder, picked, with_lora
+from refine import ASK, IMAGE_MODEL, PICK, RECIPE, STYLES, loaded, lora_folder, picked, with_lora
 
 
 def model(name, writes, state, **more):
@@ -29,25 +29,29 @@ filled = ASK.format(request="a {fox}", draft="a red fox")
 assert "a {fox}" in filled and "a red fox" in filled
 
 assert "a {fox}" in PICK.format(request="a {fox}", styles="1. x")
-assert picked("1") is LORAS[0] and picked(" 2. ") is LORAS[1]
+assert picked("1") is STYLES[0] and picked(" 2. ") is STYLES[1]
 assert [picked(answer) for answer in ("0", "", "none", "-1", "99", "1 or 2")] == [None] * 6
 
 command = "sd-server --steps 16\n --lora-model-dir /l --x"
 running = [{"model": "other", "cmd": "x"}, {"model": IMAGE_MODEL, "cmd": command}]
 assert lora_folder(running) == "/l"
 
-name = LORAS[0]["file"]
+name = STYLES[0]["file"]
 def split(text):
-    before, _, after = with_lora(text, LORAS[0], [name], "/l").partition("<sd_cpp_extra_args>")
+    before, _, after = with_lora(text, STYLES[0], [name], "/l").partition("<sd_cpp_extra_args>")
     extra, _, after = after.partition("</sd_cpp_extra_args>")
     return before, json.loads(extra), after
 
 
-style = f"In the {LORAS[0]['trigger']} style."
-use = {"lora": [{"path": f"/l/{name}", "multiplier": LORAS[0]["strength"]}]}
+style = f"In the {STYLES[0]['trigger']} style."
+use = {"lora": [{"path": f"/l/{name}", "multiplier": STYLES[0]["strength"]}]}
 assert split("A fox. It runs.") == ("A fox. ", use, f" {style} It runs.")
 assert split("A fox.") == ("A fox. ", use, f" {style}")
-proposal = with_lora("a fox", LORAS[0], [], "/l")
-assert proposal.startswith("a fox\n\nFOR THE USER") and LORAS[0]["link"] in proposal and "<sd_cpp" not in proposal
+proposal = with_lora("a fox", STYLES[0], [], "/l")
+assert proposal.startswith("a fox\n\nFOR THE USER") and STYLES[0]["link"] in proposal and "<sd_cpp" not in proposal
+
+for one in STYLES:
+    assert one["style"] and ("recipe" in one) != ("file" in one)
+    assert "recipe" not in one or one["recipe"] in RECIPE.format(**one)
 
 print("ok")
