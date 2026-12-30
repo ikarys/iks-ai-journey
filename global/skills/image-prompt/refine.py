@@ -16,21 +16,38 @@ ASK = """An image model draws the things it is given, and nothing else. A user a
 Draft of the prompt:
 {draft}
 
-Rewrite the draft. First decide which case this is.
+Rewrite the draft into the final prompt. Keep everything the user asked for, and settle all that is left open as one \
+precise plan, in this order:
 
-- The picture shows a world that is not the one of today (science fiction, fantasy, another era, a film). Find in the \
-draft every object, vehicle, building and garment that a street or a room of today could hold, and replace each one \
-with a thing that has its place only in the world asked for: vehicles, machines, architecture, clothes, devices. \
-Describe its shape, size and material, because the image model does not know invented names. Keep the light, the \
-colours and the mood of the draft as they are: they make the theme recognised. Glowing signs stay, as abstract shapes \
-and giant moving pictures rather than writing. Behind the scene, show the scale of that world: what towers over it or \
-opens beyond it.
-- The picture shows the world of today. Keep its objects, add nothing strange, and make each one precise: material, \
-wear, age.
+1. The medium, first words of the prompt, with what makes it recognised. It comes from the words of the user, not \
+from the draft: when the user names none, it is realistic, whatever the draft says: a colour photograph for the world \
+of today, the still of a big film with vast built sets for an imagined world. A photograph: indoor or outdoor, its \
+light, and a few ordinary imperfect details of the scene; these details are only for the world of today. Anime: clean \
+line art, flat cel shading, large simple shapes, a painted background. Manga: black ink and grey screentone only, \
+faces left as white paper. Comics: heavy ink outlines, spot blacks, flat bright colours, halftone dots. A drawing is \
+described by its line, its flat tones and its shapes, never by the grain or the wear of materials, which make it look \
+like a photograph. When the user asks for a page (manga, comics), describe it panel by panel: how many, their size \
+and place, what each one shows.
+2. The framing, which follows what the request is about. A place (a city, a base, a ship, a street): a wide view \
+where the place fills the picture and shows its full size, described before the people, who stay small and get one \
+short sentence for each group. A person, a family, an action: the people come first and fill the picture, one by one: \
+position in the frame, age, face, hair, clothes, and above all what each one is doing: what the hands hold, where the \
+eyes look, at the strongest moment of the action. In both cases give a precise count up to ten people, and dress \
+people for where they are: in a place without air every one wears a closed helmet, and what a helmet or a coat hides \
+is not described.
+3. The place, from the foreground to the background, with where each thing stands. When the picture shows a world \
+that is not the one of today (science fiction, fantasy, another era, a film), replace each object, vehicle, building \
+and garment that a street or a room of today could hold with a thing of that world, described by its shape, size and \
+material, because the image model does not know invented names; glowing signs are abstract shapes and moving \
+pictures; and open the place with the one gigantic thing that only that world has, with its shape, its size against a \
+person, and how it curves, towers or hangs over everything else. When it is the world of today, or a past that \
+existed, use only what is really found there.
+4. The light and the colours, as the draft has them.
+5. The writing: only what the user asked for or what the place needs, like the sign of a shop, and on a page of comics \
+two short captions at most. Give each text word for word in double quotes, five words at most, and say where it stands.
 
-In both cases keep the place, the hour, the weather and the people the user asked for, say how wide the place is \
-against a person, and say what is there, never what is not. Answer with the new prompt only: English, one paragraph, \
-200 words at most."""
+Say what is there, never what is not. No opinion, no closing sentence about the mood. Answer with the prompt only: \
+English, 150 to 300 words."""
 
 
 def call(url, body=None):
@@ -66,7 +83,7 @@ def main():
         if not better:
             raise ValueError("the model gave an empty answer")
     except (OSError, ValueError, KeyError, IndexError) as error:
-        sys.exit(f"The draft was not read again ({error}). Do it yourself: replace what a place of today could hold.")
+        sys.exit(f"The draft was not read again ({error}). Do it yourself, with the rules of ASK in this file.")
     print(better)
 
 
